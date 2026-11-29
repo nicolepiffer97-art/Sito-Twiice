@@ -3,23 +3,18 @@
 
   const collections = [
     {
-      id: 'avvento-e2k',
-      title: 'Calendario dell’Avvento E2K',
-      description: 'Battute tra colleghi, frasi ricorrenti e piccoli tormentoni diventano una serie di spille tonde, ciascuna con il suo stile.',
+      id: 'calendario-avvento',
+      title: 'Calendario dell’Avvento',
+      description: 'Battute, frasi ricorrenti e piccoli tormentoni diventano spille illustrate, ciascuna con il suo stile.',
       folder: 'spille',
       pins: [
         ['paccheri-al-pistacchio', 'Paccheri al pistacchio'],
-        ['e2boomers', 'E2Boomers'],
         ['musica-e-magia', 'Musica e magia'],
         ['miaooo', 'Miaooo'],
         ['coda-sirenetto', 'Coda Sirenetto'],
         ['coda-sirenetto-variante', 'Coda Sirenetto · Variante'],
         ['vaaado', 'Vaaado a caricare la macchina'],
-        ['patty-1', 'Patty 1'],
-        ['patty-2', 'Patty 2'],
-        ['patty-3', 'Patty 3'],
-        ['gaia-su-triciclo', 'Gaia su triciclo'],
-        ['sono-prina', 'Sono Prina, Patrizia Prina'],
+        ['gaia', 'Gaia'],
         ['ma-veramente', 'Ma veramente?!'],
         ['gne-gne-gne', 'Gne Gne Gne'],
         ['becchime', 'Becchime'],
@@ -30,7 +25,6 @@
         ['ta-ta-ta-pubblicita', 'Ta ta ta – pubblicità'],
         ['acquario', 'Acquario'],
         ['breeeeeam', 'BREEEEEAM'],
-        ['gianca-con-la-kappa', 'Gianca con la Kappa'],
         ['mariah-carey', 'Mariah Carey'],
         ['via-milano', 'Via Milano, paletta, patente']
       ]
