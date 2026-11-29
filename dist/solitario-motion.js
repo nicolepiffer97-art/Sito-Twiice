@@ -17,7 +17,7 @@
     const step = fanSample ? Number(fanSample.style.getPropertyValue('--step')) : 0;
     const fan = step ? parseFloat(getComputedStyle(fanSample).top) / step : 20;
 
-    return (completions = []) => {
+    return (completions = [], fast = false) => {
       window.animateSpiderStacks(board, completions, before, stock, fan);
       const pieces = cards(board).map(card => [card, card.getBoundingClientRect()]);
       let dealt = 0;
@@ -33,7 +33,7 @@
         if (!travels && !flip) continue;
 
         const delay = !previous ? dealt++ * 22 : 0;
-        const duration = flip ? 360 : 250;
+        const duration = fast ? (flip ? 145 : 105) : (flip ? 360 : 250);
         const timing = {duration, delay, fill: 'both', easing: 'cubic-bezier(.22,.65,.32,1)'};
         const translate = `translate(${x}px, ${y}px)`;
         const halfway = `translate(${x * .34}px, ${y * .34}px)`;

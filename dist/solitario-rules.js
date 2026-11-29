@@ -147,5 +147,37 @@
     return game.mode === classic ? game.foundations.every(pile => pile.length === 13) : game.completed.length === 8;
   }
 
-  window.TwiiceSolitaireRules = { create, runAt, canMove, autoTarget, move, deal, won };
+  function finishPlan(game) {
+    if (game.mode !== classic || won(game) || game.columns.some(pile => pile.some(card => !card.up))) return null;
+
+    const next = structuredClone(game);
+    const plan = [];
+    let draws = 0;
+
+    while (!won(next)) {
+      const exposed = next.columns.map((pile, index) => ({kind: 'column', index, offset: pile.length - 1}));
+      exposed.push({kind: 'waste'});
+      const from = exposed.find(slot => {
+        const cards = runAt(next, slot);
+        return cards && canMove(next, slot, {kind: 'foundation', index: cards[0].suit}, cards);
+      });
+
+      if (from) {
+        const to = {kind: 'foundation', index: runAt(next, from)[0].suit};
+        move(next, from, to);
+        plan.push({from, to});
+        draws = 0;
+      } else {
+        // One complete trip through the available cards is enough to detect a stalled plan.
+        if (draws >= next.stock.length + next.waste.length + 1 || deal(next)) return null;
+        if (draws === 0) plan.push({draws: 0});
+        plan[plan.length - 1].draws++;
+        draws++;
+      }
+    }
+
+    return plan;
+  }
+
+  window.TwiiceSolitaireRules = { create, runAt, canMove, autoTarget, move, deal, won, finishPlan };
 })();

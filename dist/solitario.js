@@ -6,6 +6,10 @@
   const board = document.querySelector('#game-board');
   const status = document.querySelector('#game-status');
   const undo = document.querySelector('#game-undo');
+  const finish = document.querySelector('#game-finish');
+  const newGame = document.querySelector('#game-new');
+  const clock = document.querySelector('#game-time');
+  const victory = window.TwiiceSolitaireVictory;
   const manual = document.querySelector('#game-manual');
   const level = document.querySelector('#game-level');
   const suitSelect = document.querySelector('#game-suits');
@@ -23,6 +27,10 @@
   let selection = null;
   let message = '';
   let current;
+  let activeSince = null;
+  let shownSeconds = -1;
+  let pendingFinish = null;
+  let finishing = false;
   const top = pile => pile[pile.length - 1];
   const key = slot => `${slot.kind}-${slot.index ?? 0}-${slot.offset ?? 0}`;
   const isManual = () => manual.getAttribute('aria-pressed') === 'true';
@@ -35,6 +43,7 @@
       for (const name of modes) {
         const session = data.games?.[name];
         if (session?.game?.mode === name && Array.isArray(session.history)) {
+          session.elapsedMs = Number.isFinite(session.elapsedMs) && session.elapsedMs >= 0 ? session.elapsedMs : 0;
           fallback.games[name] = session;
         }
       }
@@ -52,7 +61,7 @@
       const session = games[name];
       if (session) {
         // Preserve undo across reloads without letting long sessions fill storage.
-        sessions[name] = {game: session.game, history: session.history.slice(-40)};
+        sessions[name] = {game: session.game, history: session.history.slice(-40), elapsedMs: elapsed(session)};
       }
     }
     try {
@@ -62,13 +71,45 @@
     }
   }
 
+  function elapsed(session) {
+    const active = session === current && activeSince !== null ? performance.now() - activeSince : 0;
+    return session.elapsedMs + active;
+  }
+
+  function showClock() {
+    const seconds = Math.floor(elapsed(current) / 1000);
+    if (seconds === shownSeconds) return;
+    shownSeconds = seconds;
+    const pad = n => String(n).padStart(2, '0');
+    const minutes = Math.floor(seconds / 60);
+    const hours = Math.floor(minutes / 60);
+    clock.textContent = hours ? `${hours}:${pad(minutes % 60)}:${pad(seconds % 60)}` : `${pad(minutes)}:${pad(seconds % 60)}`;
+    clock.dateTime = `PT${seconds}S`;
+  }
+
+  function pauseClock() {
+    if (activeSince !== null) current.elapsedMs = elapsed(current);
+    activeSince = null;
+  }
+
+  function syncClock() {
+    if (document.hidden || rules.won(current.game)) {
+      pauseClock();
+    } else if (activeSince === null) {
+      activeSince = performance.now();
+    }
+    showClock();
+  }
+
   function start() {
-    current = {game: rules.create(mode, Number(suitSelect.value)), history: []};
+    pauseClock();
+    victory.reset();
+    current = {game: rules.create(mode, Number(suitSelect.value)), history: [], elapsedMs: 0};
     games[mode] = current;
     selection = null;
     message = '';
-    saveGames();
     render();
+    saveGames();
   }
 
   function accessibleCard(card) {
@@ -151,9 +192,20 @@
     document.querySelector('#game-rules').textContent = instructions[mode];
     level.hidden = !isSpider;
     if (isSpider) suitSelect.value = game.suitCount;
-    for (const button of modeButtons) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
-    undo.disabled = current.history.length === 0;
-    status.textContent = rules.won(game) ? `Hai vinto in ${game.moves} mosse.`
+    for (const button of modeButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+      button.disabled = finishing;
+    }
+    newGame.disabled = finishing;
+    manual.disabled = finishing;
+    undo.disabled = finishing || current.history.length === 0;
+    pendingFinish = finishing ? null : rules.finishPlan(game);
+    finish.hidden = !pendingFinish && !finishing;
+    finish.disabled = finishing;
+    board.inert = finishing;
+    syncClock();
+    status.textContent = rules.won(game) ? `Hai vinto in ${game.moves} mosse. Tempo ${clock.textContent}.`
+      : finishing ? 'Completamento in corso…'
       : message || (isManual() ? 'Tocca una carta scoperta, poi scegli la destinazione.' : 'Tocca una carta scoperta per spostarla, oppure trascinala.');
     board.innerHTML = `${renderTop(game)}<div class="game-tableau" aria-label="Tavolo">
       ${game.columns.map(renderColumn).join('')}
@@ -170,14 +222,46 @@
     const completions = [];
     if (action(result => completions.push(result))) {
       current.history.push(snapshot);
-      saveGames();
       selection = null;
       message = success;
       render(sourceKey, focusCard);
+      saveGames();
       animate(completions);
+      if (rules.won(current.game)) victory.celebrate(completions.length ? 730 : 270);
       return true;
     }
     return false;
+  }
+
+  async function autoFinish() {
+    const plan = pendingFinish;
+    if (!plan || finishing) return;
+    finishing = true;
+    selection = null;
+    current.history.push(structuredClone(current.game));
+    render();
+    saveGames();
+
+    try {
+      for (const step of plan) {
+        const animate = window.captureSolitaireMotion(board, Boolean(step.draws));
+        if (step.draws) {
+          for (let i = 0; i < step.draws; i++) rules.deal(current.game);
+        } else {
+          rules.move(current.game, step.from, step.to);
+        }
+        render();
+        saveGames();
+        animate([], true);
+        await new Promise(resolve => setTimeout(resolve, step.draws ? 150 : 110));
+      }
+    } finally {
+      finishing = false;
+      render();
+      saveGames();
+    }
+
+    if (rules.won(current.game)) victory.celebrate(30);
   }
 
   function select(slot, run) {
@@ -193,7 +277,7 @@
   });
 
   board.addEventListener('click', event => {
-    if (rules.won(current.game)) return;
+    if (finishing || rules.won(current.game)) return;
     const dealButton = event.target.closest('[data-deal]');
     if (dealButton) {
       let error;
@@ -234,7 +318,9 @@
 
   for (const button of modeButtons) {
     button.addEventListener('click', () => {
-      if (button.dataset.mode === mode) return;
+      if (finishing || button.dataset.mode === mode) return;
+      pauseClock();
+      victory.reset();
       mode = button.dataset.mode;
       current = games[mode];
       if (!current) { start(); return; }
@@ -253,16 +339,18 @@
     render();
   });
 
-  document.querySelector('#game-new').addEventListener('click', start);
+  newGame.addEventListener('click', start);
+  finish.addEventListener('click', autoFinish);
   suitSelect.addEventListener('change', start);
   undo.addEventListener('click', () => {
     const previous = current.history.pop();
     if (!previous) return;
     current.game = previous;
-    saveGames();
+    victory.reset();
     selection = null;
     message = 'Ultima mossa annullata.';
     render();
+    saveGames();
   });
 
   manual.setAttribute('aria-pressed', String(saved.manual));
@@ -272,4 +360,15 @@
   } else {
     start();
   }
+
+  setInterval(showClock, 250);
+  document.addEventListener('visibilitychange', () => {
+    syncClock();
+    saveGames();
+  });
+  window.addEventListener('pagehide', () => {
+    pauseClock();
+    saveGames();
+  });
+  window.addEventListener('pageshow', syncClock);
 })();

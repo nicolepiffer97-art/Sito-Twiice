@@ -8,13 +8,14 @@
   <title>Solitario e Spider · TWIICE</title>
   <link rel="stylesheet" href="https://use.typekit.net/nxv4ymj.css">
   <link rel="stylesheet" href="card-art.css?v=20261129">
-  <link rel="stylesheet" href="solitario.css?v=20261129-5">
+  <link rel="stylesheet" href="solitario.css?v=20261129-6">
   <script src="card-art.js?v=20261129" defer></script>
-  <script src="solitario-rules.js?v=20261129-4" defer></script>
+  <script src="solitario-rules.js?v=20261129-5" defer></script>
   <script src="spider-stacks.js?v=20261129" defer></script>
-  <script src="solitario-motion.js?v=20261129-3" defer></script>
+  <script src="solitario-motion.js?v=20261129-4" defer></script>
   <script src="solitario-drag.js?v=20261129" defer></script>
-  <script src="solitario.js?v=20261129-5" defer></script>
+  <script src="solitario-victory.js?v=20261129" defer></script>
+  <script src="solitario.js?v=20261129-6" defer></script>
 </head>
 <body>
   <header class="game-header">
@@ -30,6 +31,8 @@
       </div>
     </div>
     <div class="game-controls">
+      <span class="game-clock"><span>Tempo</span> <time id="game-time" datetime="PT0S">00:00</time></span>
+      <button type="button" id="game-finish" hidden>Completa in automatico</button>
       <button type="button" id="game-new">Nuova partita</button>
       <button type="button" id="game-undo" disabled>Annulla mossa</button>
       <button type="button" id="game-manual" aria-pressed="false">Mossa manuale</button>
@@ -49,5 +52,12 @@
     <section class="game-board" id="game-board" aria-labelledby="game-title"></section>
     <noscript>Attiva JavaScript per giocare.</noscript>
   </main>
+  <div class="game-victory" id="game-victory" hidden aria-hidden="true">
+    <div class="game-victory-stars"></div>
+    <div class="game-victory-card">
+      <img src="twiice-logo-hq-dark.svg" alt="" width="116" height="64">
+      <strong>Hai vinto!</strong>
+    </div>
+  </div>
 </body>
 </html>
