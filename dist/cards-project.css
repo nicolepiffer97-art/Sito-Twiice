@@ -1,0 +1,94 @@
+.cards-project .pin-intro {
+  padding-bottom: clamp(32px, 5vw, 64px);
+}
+
+.playing-card-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: min(88%, 1320px);
+  margin: 0 auto clamp(24px, 4vw, 44px);
+}
+
+.playing-card-nav a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding-inline: 15px;
+  border: 1px solid var(--pin-line);
+  border-radius: 100px;
+  color: var(--pin-ink);
+  text-decoration: none;
+}
+
+.playing-card-nav a:hover {
+  background: var(--pin-board);
+}
+
+.cards-project .playing-card-collection {
+  margin-bottom: clamp(24px, 4vw, 52px);
+}
+
+.cards-project .pin-collection h2 {
+  display: flex;
+  align-items: baseline;
+  gap: .35em;
+}
+
+.playing-card-suit-red {
+  color: #9f173a;
+}
+
+.night .playing-card-suit-red {
+  color: #ff8da4;
+}
+
+.pin-grid.playing-card-grid {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 36px) clamp(9px, 2vw, 26px);
+}
+
+.cards-project .pin-tile {
+  --pin-tilt: -1.5deg;
+  --pin-lift-tilt: 3deg;
+}
+
+.cards-project .pin-tile:nth-child(even) {
+  --pin-tilt: 1.5deg;
+  --pin-lift-tilt: -3deg;
+}
+
+.cards-project .playing-card-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 208 / 290;
+  border-radius: 4% / 3%;
+  transform: rotate(var(--pin-tilt));
+  box-shadow: 0 7px 14px -7px var(--pin-shadow);
+  filter: none;
+}
+
+.playing-card-face {
+  background: var(--card-sheet) var(--card-position) 0 / var(--card-sheet-width) 100% no-repeat;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cards-project .playing-card-art {
+    transition: transform 320ms cubic-bezier(.2,.7,.3,1), box-shadow 320ms ease;
+  }
+
+  .cards-project .pin-tile:hover .playing-card-art {
+    transform: translateY(-6px) rotate(var(--pin-lift-tilt)) scale(1.045);
+    box-shadow: 0 13px 20px -8px var(--pin-shadow);
+    filter: none;
+  }
+}
+
+@media (max-width: 1050px) {
+  .pin-grid.playing-card-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .pin-grid.playing-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
