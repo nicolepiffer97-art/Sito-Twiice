@@ -145,5 +145,5 @@
     return game.mode === classic ? game.foundations.every(pile => pile.length === 13) : game.completed.length === 8;
   }
 
-  window.TwiiceSolitaireRules = { create, runAt, autoTarget, move, deal, won };
+  window.TwiiceSolitaireRules = { create, runAt, canMove, autoTarget, move, deal, won };
 })();

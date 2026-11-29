@@ -3,11 +3,11 @@
 
   const cards = board => [...board.querySelectorAll('[data-card-id]')];
 
-  window.captureSolitaireMotion = (board, fromStock = false) => {
+  window.captureSolitaireMotion = (board, fromStock = false, origins) => {
     if (!Element.prototype.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
 
     const before = new Map(cards(board).map(card => [card.dataset.cardId, {
-      rect: card.getBoundingClientRect(),
+      rect: origins?.get(card.dataset.cardId) ?? card.getBoundingClientRect(),
       faceUp: card.dataset.faceUp === 'true'
     }]));
     const stock = fromStock ? board.querySelector('[data-deal]')?.getBoundingClientRect() : null;

@@ -258,3 +258,34 @@ button:disabled { cursor: default; opacity: .56; }
   border-radius: inherit;
   pointer-events: none;
 }
+
+button.game-card[data-card-id] {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.game-card-lifted {
+  opacity: .24;
+}
+
+.game-drop-target {
+  outline: 2px solid #ffdf87;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.card-drag-preview {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 0;
+  height: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.card-drag-preview .game-card {
+  position: absolute;
+  box-shadow: 0 9px 20px #030a1d8c;
+}

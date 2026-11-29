@@ -11,8 +11,8 @@
   const suitSelect = document.querySelector('#game-suits');
   const modeButtons = document.querySelectorAll('[data-mode]');
   const instructions = {
-    classic: 'Tocca una carta scoperta o una sequenza decrescente a colori alterni per spostarla. Con Mossa manuale puoi scegliere anche la destinazione. Solo i Re possono occupare colonne vuote. Completa le quattro basi dall’Asso al Re, una per seme.',
-    spider: 'Tocca una carta o una sequenza decrescente dello stesso seme per spostarla. Puoi appoggiarle su una carta di valore superiore di uno, anche di un altro seme, o in una colonna vuota. Completa otto sequenze dal Re all’Asso. Per distribuire una nuova fila, tutte le colonne devono contenere almeno una carta.'
+    classic: 'Tocca o trascina una carta scoperta o una sequenza decrescente a colori alterni. Con Mossa manuale puoi scegliere anche la destinazione. Solo i Re possono occupare colonne vuote. Completa le quattro basi dall’Asso al Re, una per seme.',
+    spider: 'Tocca o trascina una carta o una sequenza decrescente dello stesso seme. Puoi appoggiarle su una carta di valore superiore di uno, anche di un altro seme, o in una colonna vuota. Completa otto sequenze dal Re all’Asso. Per distribuire una nuova fila, tutte le colonne devono contenere almeno una carta.'
   };
 
   const saveKey = 'twiice-solitaire-v1';
@@ -134,7 +134,7 @@
       return `<span class="game-card" data-card-id="${card.id}" data-face-up="false" style="--step:${position}" aria-hidden="true">${art.back('bordeaux')}</span>`;
     }).join('');
     const content = cards || cardButton({kind: 'column', index, offset: 0});
-    return `<div class="game-column" role="group" aria-label="Colonna ${index + 1}" style="--depth:${step}">${content}</div>`;
+    return `<div class="game-column" data-column="${index}" role="group" aria-label="Colonna ${index + 1}" style="--depth:${step}">${content}</div>`;
   }
 
   function render(focusKey, focusCard) {
@@ -148,7 +148,7 @@
     for (const button of modeButtons) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
     undo.disabled = current.history.length === 0;
     status.textContent = rules.won(game) ? `Hai vinto in ${game.moves} mosse.`
-      : message || (isManual() ? 'Tocca una carta scoperta, poi scegli la destinazione.' : 'Tocca una carta scoperta per spostarla automaticamente.');
+      : message || (isManual() ? 'Tocca una carta scoperta, poi scegli la destinazione.' : 'Tocca una carta scoperta per spostarla, oppure trascinala.');
     board.innerHTML = `${renderTop(game)}<div class="game-tableau" aria-label="Tavolo">
       ${game.columns.map(renderColumn).join('')}
     </div>`;
@@ -157,8 +157,8 @@
     if (focus) focus.focus({preventScroll: true});
   }
 
-  function play(action, success, sourceKey, fromStock = false) {
-    const animate = window.captureSolitaireMotion(board, fromStock);
+  function play(action, success, sourceKey, fromStock = false, origins) {
+    const animate = window.captureSolitaireMotion(board, fromStock, origins);
     const focusCard = document.activeElement?.dataset.cardId;
     const snapshot = structuredClone(current.game);
     if (action()) {
@@ -178,6 +178,12 @@
     message = run.length === 1 ? `Selezionata: ${art.label(run[0])}.`
       : `${run.length} carte selezionate da ${art.label(run[0])}.`;
   }
+
+  window.installSolitaireDrag(board, {
+    readGame: () => current.game,
+    drop: (from, target, origins) =>
+      play(() => rules.move(current.game, from, target), 'Mossa eseguita.', key(from), false, origins)
+  });
 
   board.addEventListener('click', event => {
     if (rules.won(current.game)) return;
