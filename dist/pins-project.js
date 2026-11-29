@@ -11,7 +11,6 @@
         ['paccheri-al-pistacchio', 'Paccheri al pistacchio'],
         ['musica-e-magia', 'Musica e magia'],
         ['miaooo', 'Miaooo'],
-        ['coda-sirenetto', 'Coda Sirenetto'],
         ['coda-sirenetto-variante', 'Coda Sirenetto · Variante'],
         ['vaaado', 'Vaaado a caricare la macchina'],
         ['gaia', 'Gaia'],

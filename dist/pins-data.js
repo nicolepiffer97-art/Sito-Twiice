@@ -6,7 +6,7 @@ window.TWIICE_PROJECTS.push({
   category: 'Identità e comunicazione',
   kind: 'Illustrazione e merchandising',
   tags: ['Spille', 'Illustrazione', 'Merchandising'],
-  image: 'assets/spille/collezione.webp',
+  image: 'assets/spille/collezione-v3.webp',
   imageClass: 'landscape',
   layout: 'pins'
 });
