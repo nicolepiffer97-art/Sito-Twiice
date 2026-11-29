@@ -8,11 +8,17 @@
 
     const before = new Map(cards(board).map(card => [card.dataset.cardId, {
       rect: origins?.get(card.dataset.cardId) ?? card.getBoundingClientRect(),
-      faceUp: card.dataset.faceUp === 'true'
+      faceUp: card.dataset.faceUp === 'true',
+      column: card.closest('[data-column]')?.dataset.column
     }]));
     const stock = fromStock ? board.querySelector('[data-deal]')?.getBoundingClientRect() : null;
 
-    return () => {
+    const fanSample = board.classList.contains('is-spider') && board.querySelector('.game-column .game-card:nth-child(2)');
+    const step = fanSample ? Number(fanSample.style.getPropertyValue('--step')) : 0;
+    const fan = step ? parseFloat(getComputedStyle(fanSample).top) / step : 20;
+
+    return (completions = []) => {
+      window.animateSpiderStacks(board, completions, before, stock, fan);
       const pieces = cards(board).map(card => [card, card.getBoundingClientRect()]);
       let dealt = 0;
       for (const [card, end] of pieces) {

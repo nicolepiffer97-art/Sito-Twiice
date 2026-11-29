@@ -119,9 +119,15 @@
       </div>`;
     }
 
+    const stacks = game.completed.map((run, index) => {
+      const king = run[0];
+      return `<li class="spider-stack" data-spider-stack="${index}" aria-label="Sequenza di ${art.suits[king.suit].id}">
+        ${accessibleCard(king)}</li>`;
+    }).join('');
     return `<div class="game-top" aria-label="Tallone e sequenze completate">
       <div class="game-pile">${stock(game)}<span>${game.stock.length / 10} file</span></div>
       <div class="game-completed"><strong>${game.completed.length}/8</strong><span>Sequenze completate</span></div>
+      <ul class="spider-stacks" aria-label="Pile di sequenze completate">${stacks}</ul>
     </div>`;
   }
 
@@ -161,13 +167,14 @@
     const animate = window.captureSolitaireMotion(board, fromStock, origins);
     const focusCard = document.activeElement?.dataset.cardId;
     const snapshot = structuredClone(current.game);
-    if (action()) {
+    const completions = [];
+    if (action(result => completions.push(result))) {
       current.history.push(snapshot);
       saveGames();
       selection = null;
       message = success;
       render(sourceKey, focusCard);
-      animate();
+      animate(completions);
       return true;
     }
     return false;
@@ -182,7 +189,7 @@
   window.installSolitaireDrag(board, {
     readGame: () => current.game,
     drop: (from, target, origins) =>
-      play(() => rules.move(current.game, from, target), 'Mossa eseguita.', key(from), false, origins)
+      play(complete => rules.move(current.game, from, target, complete), 'Mossa eseguita.', key(from), false, origins)
   });
 
   board.addEventListener('click', event => {
@@ -190,7 +197,7 @@
     const dealButton = event.target.closest('[data-deal]');
     if (dealButton) {
       let error;
-      if (!play(() => !(error = rules.deal(current.game)), '', 'stock', true)) {
+      if (!play(complete => !(error = rules.deal(current.game, complete)), '', 'stock', true)) {
         message = error;
         render('stock');
       }
@@ -208,13 +215,13 @@
     } else if (selection && slot.kind !== 'waste') {
       const targetPile = current.game.columns[slot.index];
       const topTarget = slot.kind === 'foundation' || slot.offset >= (targetPile?.length ?? 0) - 1;
-      if (topTarget && play(() => rules.move(current.game, selection, slot), 'Mossa eseguita.', id)) return;
+      if (topTarget && play(complete => rules.move(current.game, selection, slot, complete), 'Mossa eseguita.', id)) return;
       if (run) select(slot, run);
       else message = 'Mossa non valida. Scegli un’altra destinazione.';
     } else if (run) {
       if (!isManual()) {
         const target = rules.autoTarget(current.game, slot, run);
-        if (target && play(() => rules.move(current.game, slot, target), 'Mossa eseguita.', id)) return;
+        if (target && play(complete => rules.move(current.game, slot, target, complete), 'Mossa eseguita.', id)) return;
         message = 'Nessuna destinazione automatica. Puoi scegliere la mossa a mano.';
       } else {
         select(slot, run);

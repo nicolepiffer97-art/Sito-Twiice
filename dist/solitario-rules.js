@@ -55,11 +55,13 @@
     if (top) top.up = true;
   }
 
-  function collectSpiderRuns(game, pile) {
+  function collectSpiderRuns(game, pile, onComplete) {
     while (pile.length >= 13) {
       const run = pile.slice(-13);
       if (!run.every((card, i) => card.up && card.rank === 13 - i && card.suit === run[0].suit)) return;
-      game.completed.push(pile.splice(-13));
+      const cards = pile.splice(-13);
+      game.completed.push(cards);
+      onComplete?.({cards, column: game.columns.indexOf(pile), stack: game.completed.length - 1});
       reveal(pile);
     }
   }
@@ -103,7 +105,7 @@
     return candidate;
   }
 
-  function move(game, from, to) {
+  function move(game, from, to, onComplete) {
     const cards = runAt(game, from);
     if (!canMove(game, from, to, cards)) return false;
 
@@ -111,12 +113,12 @@
     const target = getPile(game, to);
     target.push(...source.splice(-cards.length));
     if (from.kind === 'column') reveal(source);
-    if (game.mode !== classic) collectSpiderRuns(game, target);
+    if (game.mode !== classic) collectSpiderRuns(game, target, onComplete);
     game.moves++;
     return true;
   }
 
-  function deal(game) {
+  function deal(game, onComplete) {
     if (game.mode === classic) {
       if (game.stock.length) {
         const card = game.stock.pop();
@@ -134,7 +136,7 @@
         const card = game.stock.pop();
         card.up = true;
         pile.push(card);
-        collectSpiderRuns(game, pile);
+        collectSpiderRuns(game, pile, onComplete);
       }
     }
     game.moves++;
