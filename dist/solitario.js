@@ -1,0 +1,185 @@
+(() => {
+  'use strict';
+
+  const rules = window.TwiiceSolitaireRules;
+  const art = window.TwiiceCardArt;
+  const board = document.querySelector('#game-board');
+  const status = document.querySelector('#game-status');
+  const undo = document.querySelector('#game-undo');
+  const level = document.querySelector('#game-level');
+  const suitSelect = document.querySelector('#game-suits');
+  const modeButtons = document.querySelectorAll('[data-mode]');
+  const instructions = {
+    classic: 'Scegli una carta scoperta o una sequenza decrescente a colori alterni, poi tocca la carta o lo spazio di arrivo. Solo i Re possono occupare colonne vuote. Completa le quattro basi dall’Asso al Re, una per seme.',
+    spider: 'Sposta carte o sequenze decrescenti dello stesso seme. Puoi appoggiarle su una carta di valore superiore di uno, anche di un altro seme, o in una colonna vuota. Completa otto sequenze dal Re all’Asso. Per distribuire una nuova fila, tutte le colonne devono contenere almeno una carta.'
+  };
+
+  // Keep each mode's current game when switching between tables.
+  const games = {};
+  let mode = 'classic';
+  let selection = null;
+  let message = '';
+  let current;
+  const top = pile => pile[pile.length - 1];
+  const key = slot => `${slot.kind}-${slot.index ?? 0}-${slot.offset ?? 0}`;
+
+  function start() {
+    current = {game: rules.create(mode, Number(suitSelect.value)), history: []};
+    games[mode] = current;
+    selection = null;
+    message = '';
+    render();
+  }
+
+  function accessibleCard(card) {
+    return art.face(art.suits[card.suit].id, card.rank - 1);
+  }
+
+  function cardButton(slot, card, glyph = '', position = 0) {
+    const id = key(slot);
+    const selected = selection && key(selection) === id;
+    const name = card ? art.label(card) : slot.kind === 'foundation'
+      ? `Base di ${art.suits[slot.index].id} vuota` : `Colonna ${slot.index + 1} vuota`;
+    const marker = glyph ? `<span aria-hidden="true">${glyph}</span>` : '';
+    return `<button class="game-card${card ? '' : ' game-slot'}" type="button"
+      data-kind="${slot.kind}" data-index="${slot.index ?? 0}" data-offset="${slot.offset ?? 0}" data-key="${id}"
+      style="--step:${position}" aria-label="${name}" aria-pressed="${Boolean(selected)}">${card ? accessibleCard(card) : marker}</button>`;
+  }
+
+  function stock(game) {
+    const empty = !game.stock.length;
+    const canRecycle = mode === 'classic' && game.waste.length > 0;
+    const name = empty ? canRecycle ? 'Ricomincia il tallone' : 'Tallone vuoto'
+      : mode === 'classic' ? 'Pesca una carta' : 'Distribuisci una fila';
+    return `<button class="game-card${empty ? ' game-slot' : ''}" type="button" data-deal data-key="stock"
+      aria-label="${name}" title="${name}" ${empty && !canRecycle ? 'disabled' : ''}>
+      ${empty ? '<span aria-hidden="true">↻</span>' : art.back('blu')}
+    </button>`;
+  }
+
+  function renderTop(game) {
+    if (mode === 'classic') {
+      const waste = top(game.waste);
+      return `<div class="game-top" aria-label="Tallone e basi">
+        <div class="game-pile">${stock(game)}<span>Tallone</span></div>
+        <div class="game-pile">${waste ? cardButton({kind: 'waste'}, waste) : '<div class="game-card game-slot" aria-label="Scarto vuoto"></div>'}<span>Scarto</span></div>
+        <div class="game-bases" aria-label="Basi">
+          ${game.foundations.map((pile, index) =>
+            `<div class="game-pile">${cardButton({kind: 'foundation', index}, top(pile), art.suits[index].symbol)}</div>`).join('')}
+        </div>
+      </div>`;
+    }
+
+    return `<div class="game-top" aria-label="Tallone e sequenze completate">
+      <div class="game-pile">${stock(game)}<span>${game.stock.length / 10} file</span></div>
+      <div class="game-completed"><strong>${game.completed.length}/8</strong><span>Sequenze completate</span></div>
+    </div>`;
+  }
+
+  function renderColumn(pile, index) {
+    let step = 0;
+    const cards = pile.map((card, offset) => {
+      const position = step;
+      step += card.up ? 1 : 0.58;
+      if (card.up) return cardButton({kind: 'column', index, offset}, card, '', position);
+      return `<span class="game-card" style="--step:${position}" aria-hidden="true">${art.back('bordeaux')}</span>`;
+    }).join('');
+    const content = cards || cardButton({kind: 'column', index, offset: 0});
+    return `<div class="game-column" role="group" aria-label="Colonna ${index + 1}" style="--depth:${step}">${content}</div>`;
+  }
+
+  function render(focusKey) {
+    const game = current.game;
+    const isSpider = mode === 'spider';
+    board.classList.toggle('is-spider', isSpider);
+    document.querySelector('#game-title').textContent = isSpider ? 'Spider' : 'Solitario';
+    document.querySelector('#game-rules').textContent = instructions[mode];
+    level.hidden = !isSpider;
+    if (isSpider) suitSelect.value = game.suitCount;
+    for (const button of modeButtons) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+    undo.disabled = current.history.length === 0;
+    status.textContent = rules.won(game) ? `Hai vinto in ${game.moves} mosse.`
+      : message || 'Tocca una carta scoperta, poi scegli dove spostarla.';
+    board.innerHTML = `${renderTop(game)}<div class="game-tableau" aria-label="Tavolo">
+      ${game.columns.map(renderColumn).join('')}
+    </div>`;
+    if (focusKey) board.querySelector(`[data-key="${focusKey}"]`)?.focus({preventScroll: true});
+  }
+
+  function play(action, success, sourceKey) {
+    const snapshot = structuredClone(current.game);
+    if (action()) {
+      current.history.push(snapshot);
+      selection = null;
+      message = success;
+      render(sourceKey);
+      return true;
+    }
+    return false;
+  }
+
+  function select(slot, run) {
+    selection = slot;
+    message = run.length === 1 ? `Selezionata: ${art.label(run[0])}.`
+      : `${run.length} carte selezionate da ${art.label(run[0])}.`;
+  }
+
+  board.addEventListener('click', event => {
+    if (rules.won(current.game)) return;
+    const dealButton = event.target.closest('[data-deal]');
+    if (dealButton) {
+      let error;
+      if (!play(() => !(error = rules.deal(current.game)), '', 'stock')) {
+        message = error;
+        render('stock');
+      }
+      return;
+    }
+
+    const button = event.target.closest('button[data-kind]');
+    if (!button) return;
+    const slot = {kind: button.dataset.kind, index: Number(button.dataset.index), offset: Number(button.dataset.offset)};
+    const id = key(slot);
+    const run = rules.runAt(current.game, slot);
+    if (selection && key(selection) === id) {
+      selection = null;
+      message = '';
+    } else if (selection && slot.kind !== 'waste') {
+      const targetPile = current.game.columns[slot.index];
+      const topTarget = slot.kind === 'foundation' || slot.offset >= (targetPile?.length ?? 0) - 1;
+      if (topTarget && play(() => rules.move(current.game, selection, slot), 'Mossa eseguita.', id)) return;
+      if (run) select(slot, run);
+      else message = 'Mossa non valida. Scegli un’altra destinazione.';
+    } else if (run) {
+      select(slot, run);
+    } else {
+      message = 'Scegli una carta scoperta o una sequenza valida.';
+    }
+    render(id);
+  });
+
+  for (const button of modeButtons) {
+    button.addEventListener('click', () => {
+      if (button.dataset.mode === mode) return;
+      mode = button.dataset.mode;
+      current = games[mode];
+      if (!current) { start(); return; }
+      selection = null;
+      message = '';
+      render();
+    });
+  }
+
+  document.querySelector('#game-new').addEventListener('click', start);
+  suitSelect.addEventListener('change', start);
+  undo.addEventListener('click', () => {
+    const previous = current.history.pop();
+    if (!previous) return;
+    current.game = previous;
+    selection = null;
+    message = 'Ultima mossa annullata.';
+    render();
+  });
+
+  start();
+})();

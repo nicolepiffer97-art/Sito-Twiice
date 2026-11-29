@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gioca a Solitario classico o Spider con il mazzo illustrato di TWIICE.">
+  <meta name="theme-color" content="#101c3a">
+  <title>Solitario e Spider · TWIICE</title>
+  <link rel="stylesheet" href="https://use.typekit.net/nxv4ymj.css">
+  <link rel="stylesheet" href="card-art.css?v=20261129">
+  <link rel="stylesheet" href="solitario.css?v=20261129">
+  <script src="card-art.js?v=20261129" defer></script>
+  <script src="solitario-rules.js?v=20261129" defer></script>
+  <script src="solitario.js?v=20261129" defer></script>
+</head>
+<body>
+  <header class="game-header">
+    <a href="index.html" aria-label="TWIICE, homepage"><img src="twiice-logo-hq-dark.svg" width="94" height="52" alt="TWIICE"></a>
+    <a class="game-back" href="progetto.html?id=carte-da-gioco">← Carte da gioco</a>
+  </header>
+  <main class="game-shell">
+    <div class="game-heading">
+      <h1 id="game-title">Solitario</h1>
+      <div class="game-mode" role="group" aria-label="Scegli un gioco">
+        <button type="button" data-mode="classic" aria-pressed="true">Solitario</button>
+        <button type="button" data-mode="spider" aria-pressed="false">Spider</button>
+      </div>
+    </div>
+    <div class="game-controls">
+      <button type="button" id="game-new">Nuova partita</button>
+      <button type="button" id="game-undo" disabled>Annulla mossa</button>
+      <label id="game-level" hidden>Variante
+        <select id="game-suits">
+          <option value="1">1 seme</option>
+          <option value="2">2 semi</option>
+          <option value="4">4 semi</option>
+        </select>
+      </label>
+      <details class="game-help">
+        <summary>Come si gioca</summary>
+        <p id="game-rules"></p>
+      </details>
+    </div>
+    <p class="game-status" id="game-status" role="status" aria-live="polite"></p>
+    <section class="game-board" id="game-board" aria-labelledby="game-title"></section>
+    <noscript>Attiva JavaScript per giocare.</noscript>
+  </main>
+</body>
+</html>
