@@ -15,9 +15,11 @@
     spider: 'Tocca una carta o una sequenza decrescente dello stesso seme per spostarla. Puoi appoggiarle su una carta di valore superiore di uno, anche di un altro seme, o in una colonna vuota. Completa otto sequenze dal Re all’Asso. Per distribuire una nuova fila, tutte le colonne devono contenere almeno una carta.'
   };
 
-  // Keep each mode's current game when switching between tables.
-  const games = {};
-  let mode = 'classic';
+  const saveKey = 'twiice-solitaire-v1';
+  const modes = ['classic', 'spider'];
+  const saved = loadGames();
+  const games = saved.games;
+  let mode = saved.mode;
   let selection = null;
   let message = '';
   let current;
@@ -25,11 +27,47 @@
   const key = slot => `${slot.kind}-${slot.index ?? 0}-${slot.offset ?? 0}`;
   const isManual = () => manual.getAttribute('aria-pressed') === 'true';
 
+  function loadGames() {
+    const fallback = {mode: 'classic', games: {}, manual: false};
+    try {
+      const data = JSON.parse(localStorage.getItem(saveKey));
+      if (!data) return fallback;
+      for (const name of modes) {
+        const session = data.games?.[name];
+        if (session?.game?.mode === name && Array.isArray(session.history)) {
+          fallback.games[name] = session;
+        }
+      }
+      if (fallback.games[data.mode]) fallback.mode = data.mode;
+      fallback.manual = data.manual === true;
+    } catch {
+      // The game is still playable if storage is unavailable.
+    }
+    return fallback;
+  }
+
+  function saveGames() {
+    const sessions = {};
+    for (const name of modes) {
+      const session = games[name];
+      if (session) {
+        // Preserve undo across reloads without letting long sessions fill storage.
+        sessions[name] = {game: session.game, history: session.history.slice(-40)};
+      }
+    }
+    try {
+      localStorage.setItem(saveKey, JSON.stringify({mode, games: sessions, manual: isManual()}));
+    } catch {
+      // Storage can be unavailable in private browsing or over quota.
+    }
+  }
+
   function start() {
     current = {game: rules.create(mode, Number(suitSelect.value)), history: []};
     games[mode] = current;
     selection = null;
     message = '';
+    saveGames();
     render();
   }
 
@@ -59,12 +97,21 @@
     </button>`;
   }
 
+  function renderWaste(waste) {
+    if (!waste.length) return '<div class="game-card game-slot" aria-label="Scarto vuoto"></div>';
+
+    const previous = waste.slice(-3, -1).map((card, i) =>
+      `<span class="game-card" data-card-id="${card.id}" data-face-up="true"
+        style="--step:${i}" aria-hidden="true">${accessibleCard(card)}</span>`);
+    return `<div class="game-waste">${previous.join('')}
+      ${cardButton({kind: 'waste'}, top(waste), '', previous.length)}</div>`;
+  }
+
   function renderTop(game) {
     if (mode === 'classic') {
-      const waste = top(game.waste);
       return `<div class="game-top" aria-label="Tallone e basi">
         <div class="game-pile">${stock(game)}<span>Tallone</span></div>
-        <div class="game-pile">${waste ? cardButton({kind: 'waste'}, waste) : '<div class="game-card game-slot" aria-label="Scarto vuoto"></div>'}<span>Scarto</span></div>
+        <div class="game-pile">${renderWaste(game.waste)}<span>Scarto</span></div>
         <div class="game-bases" aria-label="Basi">
           ${game.foundations.map((pile, index) =>
             `<div class="game-pile">${cardButton({kind: 'foundation', index}, top(pile), art.suits[index].symbol)}</div>`).join('')}
@@ -116,6 +163,7 @@
     const snapshot = structuredClone(current.game);
     if (action()) {
       current.history.push(snapshot);
+      saveGames();
       selection = null;
       message = success;
       render(sourceKey, focusCard);
@@ -179,6 +227,7 @@
       if (!current) { start(); return; }
       selection = null;
       message = '';
+      saveGames();
       render();
     });
   }
@@ -187,6 +236,7 @@
     manual.setAttribute('aria-pressed', String(!isManual()));
     selection = null;
     message = '';
+    saveGames();
     render();
   });
 
@@ -196,10 +246,17 @@
     const previous = current.history.pop();
     if (!previous) return;
     current.game = previous;
+    saveGames();
     selection = null;
     message = 'Ultima mossa annullata.';
     render();
   });
 
-  start();
+  manual.setAttribute('aria-pressed', String(saved.manual));
+  current = games[mode];
+  if (current) {
+    render();
+  } else {
+    start();
+  }
 })();
