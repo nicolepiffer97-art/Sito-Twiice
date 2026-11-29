@@ -30,6 +30,9 @@ jobs:
         with:
           path: dist
           name: github-pages-${{ github.run_attempt }}
+      # Pages may not find a newly uploaded artifact immediately.
+      - name: Wait for the Pages artifact to propagate
+        run: sleep 15
       - name: Deploy site
         id: deployment
         uses: actions/deploy-pages@v4
