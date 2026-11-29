@@ -178,6 +178,7 @@ button:disabled { cursor: default; opacity: .56; }
 }
 
 .game-card {
+  position: relative;
   display: block;
   width: 100%;
   aspect-ratio: 208 / 290;
@@ -228,4 +229,21 @@ button:disabled { cursor: default; opacity: .56; }
   .game-board { --card-max: 100px; }
   .game-status { font-size: .88rem; }
   .game-controls { font-size: .9rem; }
+}
+
+.game-controls #game-manual[aria-pressed="true"] {
+  color: #101c3a;
+  background: #e4ebff;
+  border-color: #e4ebff;
+}
+
+.game-card-moving {
+  z-index: 2;
+}
+
+.game-card-reverse {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
 }

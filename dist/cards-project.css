@@ -2,7 +2,7 @@
   padding-bottom: clamp(32px, 5vw, 64px);
 }
 
-.cards-play {
+.cards-project .cards-play {
   display: inline-flex;
   align-items: center;
   gap: .7em;
@@ -15,12 +15,15 @@
   font-weight: 600;
 }
 
-.cards-play:hover {
+.cards-project .cards-play:hover {
+  background: var(--pin-ink);
+  color: var(--pin-board);
   opacity: .84;
+  box-shadow: none;
 }
 
 .pin-grid.playing-card-grid {
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: clamp(20px, 3vw, 36px) clamp(9px, 2vw, 26px);
 }
 
@@ -57,10 +60,8 @@
   }
 }
 
-@media (max-width: 1050px) {
-  .pin-grid.playing-card-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-}
-
 @media (max-width: 640px) {
-  .pin-grid.playing-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cards-project .playing-card-collection { padding-inline: 12px; }
+  .pin-grid.playing-card-grid { column-gap: 7px; }
+  .cards-project .pin-tile figcaption { font-size: .68rem; overflow-wrap: anywhere; }
 }

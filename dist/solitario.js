@@ -6,12 +6,13 @@
   const board = document.querySelector('#game-board');
   const status = document.querySelector('#game-status');
   const undo = document.querySelector('#game-undo');
+  const manual = document.querySelector('#game-manual');
   const level = document.querySelector('#game-level');
   const suitSelect = document.querySelector('#game-suits');
   const modeButtons = document.querySelectorAll('[data-mode]');
   const instructions = {
-    classic: 'Scegli una carta scoperta o una sequenza decrescente a colori alterni, poi tocca la carta o lo spazio di arrivo. Solo i Re possono occupare colonne vuote. Completa le quattro basi dall’Asso al Re, una per seme.',
-    spider: 'Sposta carte o sequenze decrescenti dello stesso seme. Puoi appoggiarle su una carta di valore superiore di uno, anche di un altro seme, o in una colonna vuota. Completa otto sequenze dal Re all’Asso. Per distribuire una nuova fila, tutte le colonne devono contenere almeno una carta.'
+    classic: 'Tocca una carta scoperta o una sequenza decrescente a colori alterni per spostarla. Con Mossa manuale puoi scegliere anche la destinazione. Solo i Re possono occupare colonne vuote. Completa le quattro basi dall’Asso al Re, una per seme.',
+    spider: 'Tocca una carta o una sequenza decrescente dello stesso seme per spostarla. Puoi appoggiarle su una carta di valore superiore di uno, anche di un altro seme, o in una colonna vuota. Completa otto sequenze dal Re all’Asso. Per distribuire una nuova fila, tutte le colonne devono contenere almeno una carta.'
   };
 
   // Keep each mode's current game when switching between tables.
@@ -22,6 +23,7 @@
   let current;
   const top = pile => pile[pile.length - 1];
   const key = slot => `${slot.kind}-${slot.index ?? 0}-${slot.offset ?? 0}`;
+  const isManual = () => manual.getAttribute('aria-pressed') === 'true';
 
   function start() {
     current = {game: rules.create(mode, Number(suitSelect.value)), history: []};
@@ -43,7 +45,7 @@
     const marker = glyph ? `<span aria-hidden="true">${glyph}</span>` : '';
     return `<button class="game-card${card ? '' : ' game-slot'}" type="button"
       data-kind="${slot.kind}" data-index="${slot.index ?? 0}" data-offset="${slot.offset ?? 0}" data-key="${id}"
-      style="--step:${position}" aria-label="${name}" aria-pressed="${Boolean(selected)}">${card ? accessibleCard(card) : marker}</button>`;
+      ${card ? `data-card-id="${card.id}" data-face-up="true"` : ''} style="--step:${position}" aria-label="${name}" aria-pressed="${Boolean(selected)}">${card ? accessibleCard(card) : marker}</button>`;
   }
 
   function stock(game) {
@@ -82,13 +84,13 @@
       const position = step;
       step += card.up ? 1 : 0.58;
       if (card.up) return cardButton({kind: 'column', index, offset}, card, '', position);
-      return `<span class="game-card" style="--step:${position}" aria-hidden="true">${art.back('bordeaux')}</span>`;
+      return `<span class="game-card" data-card-id="${card.id}" data-face-up="false" style="--step:${position}" aria-hidden="true">${art.back('bordeaux')}</span>`;
     }).join('');
     const content = cards || cardButton({kind: 'column', index, offset: 0});
     return `<div class="game-column" role="group" aria-label="Colonna ${index + 1}" style="--depth:${step}">${content}</div>`;
   }
 
-  function render(focusKey) {
+  function render(focusKey, focusCard) {
     const game = current.game;
     const isSpider = mode === 'spider';
     board.classList.toggle('is-spider', isSpider);
@@ -99,20 +101,25 @@
     for (const button of modeButtons) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
     undo.disabled = current.history.length === 0;
     status.textContent = rules.won(game) ? `Hai vinto in ${game.moves} mosse.`
-      : message || 'Tocca una carta scoperta, poi scegli dove spostarla.';
+      : message || (isManual() ? 'Tocca una carta scoperta, poi scegli la destinazione.' : 'Tocca una carta scoperta per spostarla automaticamente.');
     board.innerHTML = `${renderTop(game)}<div class="game-tableau" aria-label="Tavolo">
       ${game.columns.map(renderColumn).join('')}
     </div>`;
-    if (focusKey) board.querySelector(`[data-key="${focusKey}"]`)?.focus({preventScroll: true});
+    const movedCard = focusCard && board.querySelector(`button[data-card-id="${focusCard}"]`);
+    const focus = movedCard || (focusKey && board.querySelector(`[data-key="${focusKey}"]`));
+    if (focus) focus.focus({preventScroll: true});
   }
 
-  function play(action, success, sourceKey) {
+  function play(action, success, sourceKey, fromStock = false) {
+    const animate = window.captureSolitaireMotion(board, fromStock);
+    const focusCard = document.activeElement?.dataset.cardId;
     const snapshot = structuredClone(current.game);
     if (action()) {
       current.history.push(snapshot);
       selection = null;
       message = success;
-      render(sourceKey);
+      render(sourceKey, focusCard);
+      animate();
       return true;
     }
     return false;
@@ -129,7 +136,7 @@
     const dealButton = event.target.closest('[data-deal]');
     if (dealButton) {
       let error;
-      if (!play(() => !(error = rules.deal(current.game)), '', 'stock')) {
+      if (!play(() => !(error = rules.deal(current.game)), '', 'stock', true)) {
         message = error;
         render('stock');
       }
@@ -151,7 +158,13 @@
       if (run) select(slot, run);
       else message = 'Mossa non valida. Scegli un’altra destinazione.';
     } else if (run) {
-      select(slot, run);
+      if (!isManual()) {
+        const target = rules.autoTarget(current.game, slot, run);
+        if (target && play(() => rules.move(current.game, slot, target), 'Mossa eseguita.', id)) return;
+        message = 'Nessuna destinazione automatica. Puoi scegliere la mossa a mano.';
+      } else {
+        select(slot, run);
+      }
     } else {
       message = 'Scegli una carta scoperta o una sequenza valida.';
     }
@@ -169,6 +182,13 @@
       render();
     });
   }
+
+  manual.addEventListener('click', () => {
+    manual.setAttribute('aria-pressed', String(!isManual()));
+    selection = null;
+    message = '';
+    render();
+  });
 
   document.querySelector('#game-new').addEventListener('click', start);
   suitSelect.addEventListener('change', start);

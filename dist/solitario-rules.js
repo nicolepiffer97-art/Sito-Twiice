@@ -64,23 +64,51 @@
     }
   }
 
-  function move(game, from, to) {
+  function canMove(game, from, to, cards) {
     const source = getPile(game, from);
     const target = getPile(game, to);
-    const cards = runAt(game, from);
     if (!cards || !target || source === target || to.kind === 'waste') return false;
 
     const first = cards[0];
     const top = last(target);
     if (to.kind === 'foundation') {
-      if (cards.length !== 1 || first.suit !== to.index || first.rank !== target.length + 1) return false;
-    } else if (top) {
-      if (!top.up || top.rank !== first.rank + 1) return false;
-      if (game.mode === classic && isRed(top) === isRed(first)) return false;
-    } else if (game.mode === classic && first.rank !== 13) {
-      return false;
+      return cards.length === 1 && first.suit === to.index && first.rank === target.length + 1;
+    }
+    if (!top) return game.mode !== classic || first.rank === 13;
+    return top.up && top.rank === first.rank + 1 &&
+      (game.mode !== classic || isRed(top) !== isRed(first));
+  }
+
+  function autoTarget(game, from, cards = runAt(game, from)) {
+    if (!cards || from.kind === 'foundation') return null;
+    const first = cards[0];
+    if (game.mode === classic) {
+      const foundation = {kind: 'foundation', index: first.suit};
+      if (canMove(game, from, foundation, cards)) return foundation;
     }
 
+    let candidate = null;
+    let score = -1;
+    game.columns.forEach((pile, index) => {
+      const slot = {kind: 'column', index};
+      const target = last(pile);
+      if (!target && from.kind === 'column' && from.offset === 0) return;
+      if (!canMove(game, from, slot, cards)) return;
+      const priority = target ? (target.suit === first.suit ? 3 : 2) : 1;
+      if (priority > score) {
+        candidate = slot;
+        score = priority;
+      }
+    });
+    return candidate;
+  }
+
+  function move(game, from, to) {
+    const cards = runAt(game, from);
+    if (!canMove(game, from, to, cards)) return false;
+
+    const source = getPile(game, from);
+    const target = getPile(game, to);
     target.push(...source.splice(-cards.length));
     if (from.kind === 'column') reveal(source);
     if (game.mode !== classic) collectSpiderRuns(game, target);
@@ -117,5 +145,5 @@
     return game.mode === classic ? game.foundations.every(pile => pile.length === 13) : game.completed.length === 8;
   }
 
-  window.TwiiceSolitaireRules = { create, runAt, move, deal, won };
+  window.TwiiceSolitaireRules = { create, runAt, autoTarget, move, deal, won };
 })();

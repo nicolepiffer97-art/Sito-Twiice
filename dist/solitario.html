@@ -8,10 +8,11 @@
   <title>Solitario e Spider · TWIICE</title>
   <link rel="stylesheet" href="https://use.typekit.net/nxv4ymj.css">
   <link rel="stylesheet" href="card-art.css?v=20261129">
-  <link rel="stylesheet" href="solitario.css?v=20261129">
+  <link rel="stylesheet" href="solitario.css?v=20261129-2">
   <script src="card-art.js?v=20261129" defer></script>
-  <script src="solitario-rules.js?v=20261129" defer></script>
-  <script src="solitario.js?v=20261129" defer></script>
+  <script src="solitario-rules.js?v=20261129-2" defer></script>
+  <script src="solitario-motion.js?v=20261129" defer></script>
+  <script src="solitario.js?v=20261129-2" defer></script>
 </head>
 <body>
   <header class="game-header">
@@ -29,6 +30,7 @@
     <div class="game-controls">
       <button type="button" id="game-new">Nuova partita</button>
       <button type="button" id="game-undo" disabled>Annulla mossa</button>
+      <button type="button" id="game-manual" aria-pressed="false">Mossa manuale</button>
       <label id="game-level" hidden>Variante
         <select id="game-suits">
           <option value="1">1 seme</option>

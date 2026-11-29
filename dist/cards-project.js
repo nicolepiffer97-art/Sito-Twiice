@@ -22,7 +22,7 @@
         <div class="pin-intro-copy">
           <h1 id="cards-title">${project.title}</h1>
           <p>${project.subtitle}</p>
-          <a class="cards-play" href="solitario.html">Prova le carte <span aria-hidden="true">↗</span></a>
+          <a class="cards-play action-link" href="solitario.html">Prova le carte <span class="action-arrow" aria-hidden="true">↗</span></a>
         </div>
         <img class="pin-cover" src="${project.image}" alt="" width="960" height="540" fetchpriority="high">
       </section>
