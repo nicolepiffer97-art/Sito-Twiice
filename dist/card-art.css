@@ -1,0 +1,3 @@
+.playing-card-face {
+  background: var(--card-sheet) var(--card-position) 0 / var(--card-sheet-width) 100% no-repeat;
+}

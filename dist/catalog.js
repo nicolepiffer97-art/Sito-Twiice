@@ -11,7 +11,7 @@ const categories=[
  {id:'tools',title:'AI tools'}
 ];
 const projectCategories={
- 'the-coffin':'images','bib':'images','astrocane':'images','engineering-2k':'brand','coreve':'images','twiice':'web',
+ 'the-coffin':'images','bib':'images','astrocane':'images','engineering-2k':'brand','spille-personalizzate':'brand','carte-da-gioco':'brand','coreve':'images','twiice':'web',
  'repo-ComfyUI-RPNodes':'tools','repo-gallery-dl-windows-gui':'images',
  'repo-yt-dlp-windows-gui':'images','repo-realtime-captions-system-audio-gui':'tools',
  'repo-camera-motion-studio':'web','repo-chatbot_ZURU':'tools','repo-chatbot_semplice':'tools'

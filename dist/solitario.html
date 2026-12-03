@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gioca a Solitario classico o Spider con il mazzo illustrato di TWIICE.">
+  <meta name="theme-color" content="#101c3a">
+  <title>Solitario e Spider · TWIICE</title>
+  <link rel="stylesheet" href="https://use.typekit.net/nxv4ymj.css">
+  <link rel="stylesheet" href="card-art.css?v=20261129">
+  <link rel="stylesheet" href="solitario.css?v=20261129-6">
+  <script src="card-art.js?v=20261129" defer></script>
+  <script src="solitario-rules.js?v=20261129-5" defer></script>
+  <script src="spider-stacks.js?v=20261129" defer></script>
+  <script src="solitario-motion.js?v=20261129-4" defer></script>
+  <script src="solitario-drag.js?v=20261129" defer></script>
+  <script src="solitario-victory.js?v=20261129" defer></script>
+  <script src="solitario.js?v=20261129-6" defer></script>
+</head>
+<body>
+  <header class="game-header">
+    <a href="index.html" aria-label="TWIICE, homepage"><img src="twiice-logo-hq-dark.svg" width="94" height="52" alt="TWIICE"></a>
+    <a class="game-back" href="progetto.html?id=carte-da-gioco">← Carte da gioco</a>
+  </header>
+  <main class="game-shell">
+    <div class="game-heading">
+      <h1 id="game-title">Solitario</h1>
+      <div class="game-mode" role="group" aria-label="Scegli un gioco">
+        <button type="button" data-mode="classic" aria-pressed="true">Solitario</button>
+        <button type="button" data-mode="spider" aria-pressed="false">Spider</button>
+      </div>
+    </div>
+    <div class="game-controls">
+      <span class="game-clock"><span>Tempo</span> <time id="game-time" datetime="PT0S">00:00</time></span>
+      <button type="button" id="game-finish" hidden>Completa in automatico</button>
+      <button type="button" id="game-new">Nuova partita</button>
+      <button type="button" id="game-undo" disabled>Annulla mossa</button>
+      <button type="button" id="game-manual" aria-pressed="false">Mossa manuale</button>
+      <label id="game-level" hidden>Variante
+        <select id="game-suits">
+          <option value="1">1 seme</option>
+          <option value="2">2 semi</option>
+          <option value="4">4 semi</option>
+        </select>
+      </label>
+      <details class="game-help">
+        <summary>Come si gioca</summary>
+        <p id="game-rules"></p>
+      </details>
+    </div>
+    <p class="game-status" id="game-status" role="status" aria-live="polite"></p>
+    <section class="game-board" id="game-board" aria-labelledby="game-title"></section>
+    <noscript>Attiva JavaScript per giocare.</noscript>
+  </main>
+  <div class="game-victory" id="game-victory" hidden aria-hidden="true">
+    <div class="game-victory-stars"></div>
+    <div class="game-victory-card">
+      <img src="twiice-logo-hq-dark.svg" alt="" width="116" height="64">
+      <strong>Hai vinto!</strong>
+    </div>
+  </div>
+</body>
+</html>
