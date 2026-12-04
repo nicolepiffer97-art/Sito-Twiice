@@ -17,9 +17,7 @@ body[data-state="over"] .overlay{z-index:4;background:#080f24dc;padding:70px 20p
 
 /* The actual game intro is visible immediately. Compatible browsers crossfade directly from the cinematic. */
 .universe{animation:none}
-@view-transition{navigation:auto}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
-@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none!important}}#joystick-knob{will-change:transform}@media(prefers-reduced-motion:reduce){.universe{animation:none}}
+#joystick-knob{will-change:transform}@media(prefers-reduced-motion:reduce){.universe{animation:none}}
 
 /* Keep text in separate layout regions, including narrow phones and landscape. */
 .top-ui{left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));gap:8px;align-items:flex-start}
