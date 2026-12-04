@@ -1,4 +1,4 @@
-import {beginRun,saveScore,showRanking} from './leaderboard.js?v=20261106-online';
+import {beginRun,saveScore,showRanking} from './leaderboard.js?v=20261204-evolution-ranks';
 // Little Star: self-contained WebGL ray/sphere renderer; no runtime CDN dependencies.
 const $=id=>document.getElementById(id), canvas=$('sky');
 const gl=canvas.getContext('webgl',{alpha:false,antialias:false});
