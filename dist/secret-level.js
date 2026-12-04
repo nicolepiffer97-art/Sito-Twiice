@@ -24,7 +24,7 @@ const style=document.createElement('style');style.textContent=`
 .tw-cinema .tw-controls button{font:400 11px/1.4 Arial,sans-serif;color:#f9edce;background:rgba(7,17,42,.46);border:1px solid rgba(255,244,214,.16);border-radius:30px;padding:8px 13px;min-height:44px;min-width:44px;cursor:pointer;backdrop-filter:blur(10px)}
 .tw-cinema button:focus-visible{outline:2px solid #f7e0a0;outline-offset:3px}
 .tw-cinema[open],.tw-cinema[open]::backdrop{animation:tw-cinema-in .65s ease both}
-.tw-cinema.tw-departing::after{content:"";position:absolute;inset:0;background:#080f24;z-index:10;animation:tw-cinema-in .55s ease both;pointer-events:auto}
+/* No opaque departure overlay: the last animated frame remains visible until navigation. */
 @keyframes tw-cinema-in{from{opacity:0}to{opacity:1}}
 @media(max-width:600px){.wonder-replay-link{left:14px;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 44px)}.tw-cinema .tw-header{gap:8px}.tw-cinema .tw-mark{letter-spacing:2px}.tw-cinema .tw-controls button{padding:7px 10px;font-size:10px}}
 @media(max-width:350px){.tw-cinema .tw-header{justify-content:center}.tw-cinema .tw-controls{margin-left:0;justify-content:center}}
@@ -36,9 +36,11 @@ function reveal(forceMotion=false){
  const d=dialog=document.createElement('dialog');d.className='secret-level-dialog tw-cinema';d.setAttribute('aria-label','Wonder Found: il viaggio delle otto stelle');
  d.innerHTML='<canvas aria-hidden="true"></canvas><div class="tw-vignette"></div><header class="tw-header"><div class="tw-mark">T W I I C E</div><div class="tw-controls"><button type="button" class="tw-sound" aria-pressed="false">♪ Audio off</button><button type="button" class="tw-skip">Salta</button><button type="button" class="tw-exit secret-close" aria-label="Chiudi animazione">×</button></div></header>';
  document.body.append(d);try{d.showModal()}catch(error){d.remove();dialog=null;console.error('Wonder dialog:',error);return}document.body.classList.add('secret-is-open');remember();replayLink.hidden=false;
+ // Warm the destination while the cinematic is still running; no second loading screen.
+ for(const asset of [game,new URL('style.css?v=20261204-seamless-v3',game).href,new URL('game.js?v=20261204-responsive',game).href]){const link=document.createElement('link');link.rel='prefetch';link.href=asset;document.head.append(link)}
  const c=d.querySelector('canvas'),ctx=c.getContext('2d'),skip=d.querySelector('.tw-skip'),sound=d.querySelector('.tw-sound');
- let w=1,h=1,raf=0,start=0,done=false,departing=false,departureTimer=0,audio=null,master=null,isSound=false;
- const duration=8.4,TAU=Math.PI*2;
+ let w=1,h=1,raf=0,start=0,done=false,departing=false,audio=null,master=null,isSound=false;
+ const duration=6.55,TAU=Math.PI*2;
  let seed=8127;
  function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
  const stars=Array.from({length:170},()=>({x:rnd(),y:rnd(),s:.18+rnd()*.85,a:.10+rnd()*.32,p:rnd()*TAU}));
@@ -56,11 +58,11 @@ function reveal(forceMotion=false){
  function nebula(x,y,rx,ry,col,a){ctx.save();ctx.translate(x,y);ctx.scale(rx,ry);const g=ctx.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'rgba('+col+','+a+')');g.addColorStop(1,'rgba('+col+',0)');ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore()}
  function draw(t){
  if(!ctx)return;
- const cx=w*.5,cy=h*.46,m=Math.min(w,h),scale=m*.50,ending=ease((t-6.2)/1.5);
+ const cx=w*.5,cy=h*.46,m=Math.min(w,h),scale=m*.50;
  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle='#050b23';ctx.fillRect(0,0,w,h);
  nebula(cx,cy,w*.63,h*.61,'23,64,126',.64);nebula(w*.22,h*.77,w*.5,h*.36,'30,86,125',.22);nebula(w*.83,h*.14,w*.45,h*.50,'66,49,117',.21);
- for(const s of stars){const x=((s.x+t*.0006)%1)*w,y=s.y*h,tw=.72+.28*Math.sin(t*1.7+s.p);ctx.fillStyle='rgba(220,232,255,'+(s.a*tw*(1-ending*.42))+')';ctx.beginPath();ctx.arc(x,y,s.s,0,TAU);ctx.fill()}
- if(t<7.6){
+ for(const s of stars){const x=((s.x+t*.0006)%1)*w,y=s.y*h,tw=.72+.28*Math.sin(t*1.7+s.p);ctx.fillStyle='rgba(220,232,255,'+(s.a*tw)+')';ctx.beginPath();ctx.arc(x,y,s.s,0,TAU);ctx.fill()}
+ if(t<=duration){
  const dissolve=1-ease((t-2.95)/.85);
  const posAt=(i,u,at=t)=>{const a=i*TAU/8-Math.PI/2+ease((at-.8)/2.5)*Math.PI*1.25,rr=.40*scale*(1-ease((at-1.85)/1.4));return [cx+mix(origins[i][0]*w,Math.cos(a)*rr,u)+Math.sin(u*Math.PI)*Math.cos(i*2.4)*m*.16,cy+mix(origins[i][1]*h,Math.sin(a)*rr,u)+Math.sin(u*Math.PI)*Math.sin(i*2.4)*m*.12]};
  const pos=nodes.map((p,i)=>posAt(i,ease((t-.18-i*.055)/1.75)));
@@ -82,19 +84,19 @@ function reveal(forceMotion=false){
  if(travel>0){const q=Math.max(0,t-4.15),speed=.28*q*q;for(const p of warp){const z=((p.z-speed)%1.6+1.6)%1.6+.045,z2=z+.10+.13*travel;const focal=m*.48,x=cx+p.x*focal/z,y=cy+p.y*focal/z,x2=cx+p.x*focal/z2,y2=cy+p.y*focal/z2;if(x<-100||x>w+100||y<-100||y>h+100)continue;ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x,y);ctx.strokeStyle='rgba('+(p.p>.64?'255,221,152':'169,213,255')+','+(travel*.66*(1-z/1.7)*ease((z-.045)/.14)*ease((1.645-z)/.20))+')';ctx.lineWidth=p.s*1.5;ctx.stroke()}}
  ctx.globalCompositeOperation='source-over';
  }
- if(ending>0){nebula(cx,cy,w*.46,h*.48,'42,93,155',ending*.35);const y=h*.18;glow(cx,y,m*.13,ending*.4);flare(cx,y,5.5,ending);for(let i=0;i<100;i++){const p=dust[i],a=p.a+t*.018,r=m*(.25+p.r*.45);ctx.fillStyle='rgba(255,222,155,'+(ending*.35*p.p)+')';ctx.beginPath();ctx.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r*.8,p.s*.55,0,TAU);ctx.fill()}}
+
  }
  function clearAudio(){if(master&&audio){try{master.gain.cancelScheduledValues(audio.currentTime);master.gain.setTargetAtTime(0,audio.currentTime,.08)}catch{}}}
  function playMusic(offset){if(!audio||!isSound)return;clearAudio();master=audio.createGain();master.gain.value=.18;master.connect(audio.destination);const melody=[[0,60],[.45,67],[.9,72],[1.4,74],[1.9,76],[2.4,79],[2.9,77],[3.4,81],[3.85,84],[4.3,79],[4.9,86],[5.5,84],[6.2,79],[6.7,72],[7.05,76],[7.4,79],[7.75,84]];
- for(const [at,n] of melody){if(at<offset)continue;const s=audio.currentTime+at-offset,o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=440*2**((n-69)/12);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.22,s+.055);g.gain.exponentialRampToValueAtTime(.001,s+1.7);o.connect(g);g.connect(master);o.start(s);o.stop(s+1.8)}}
- function complete(){if(departing)return;cancelAnimationFrame(raf);raf=0;done=true;departing=true;clearAudio();d.classList.add('tw-departing');departureTimer=setTimeout(()=>location.assign(game),reduced.matches&&!forceMotion?0:550)}
+ for(const [at,n] of melody){if(at<offset||at>=duration)continue;const s=audio.currentTime+at-offset,o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=440*2**((n-69)/12);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.22,s+.055);g.gain.exponentialRampToValueAtTime(.001,s+1.7);o.connect(g);g.connect(master);o.start(s);o.stop(s+1.8)}}
+ function complete(){if(departing)return;cancelAnimationFrame(raf);raf=0;done=true;departing=true;clearAudio();if(!reduced.matches&&ctx){const transition=document.createElement('style');transition.textContent='@view-transition{navigation:auto}::view-transition-old(root){animation-duration:.35s}::view-transition-new(root){animation-duration:.35s}';document.head.append(transition)}location.assign(game)}
  function tick(now){const t=(now-start)/1000;if(t>=duration){complete();return}draw(t);raf=requestAnimationFrame(tick)}
  function replay(){cancelAnimationFrame(raf);start=performance.now();if((reduced.matches&&!forceMotion)||!ctx){complete();return}if(isSound)playMusic(0);raf=requestAnimationFrame(tick)}
  sound.addEventListener('click',async()=>{if(isSound){isSound=false;clearAudio();sound.textContent='♪ Audio off';sound.setAttribute('aria-pressed','false');return}try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();await audio.resume();if(!d.isConnected)return;isSound=true;sound.textContent='♪ Audio on';sound.setAttribute('aria-pressed','true');if(!done)playMusic((performance.now()-start)/1000)}catch{sound.textContent='Audio non disponibile';sound.disabled=true}});
  skip.addEventListener('click',complete);d.querySelector('.tw-exit').addEventListener('click',()=>d.close());
  const motionChanged=()=>{if(reduced.matches&&!done){clearAudio();complete()}};
  addEventListener('resize',resize);reduced.addEventListener('change',motionChanged);
- function cleanup(){clearTimeout(departureTimer);cancelAnimationFrame(raf);clearAudio();if(audio)audio.close().catch(()=>{});removeEventListener('resize',resize);reduced.removeEventListener('change',motionChanged);document.body.classList.remove('secret-is-open');d.remove();dialog=null;previousFocus?.focus?.()}
+ function cleanup(){cancelAnimationFrame(raf);clearAudio();if(audio)audio.close().catch(()=>{});removeEventListener('resize',resize);reduced.removeEventListener('change',motionChanged);document.body.classList.remove('secret-is-open');d.remove();dialog=null;previousFocus?.focus?.()}
  d.addEventListener('close',cleanup,{once:true});resize();replay();
 }
 function progress(count){
