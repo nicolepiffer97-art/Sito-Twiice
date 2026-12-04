@@ -1,7 +1,7 @@
 /* TWIICE: the eight stars cinematic. */
 (()=>{
 'use strict';
-const key='twiice-little-star-unlocked-v1',game=new URL('wonder/',document.currentScript.src).href;
+const key='twiice-little-star-unlocked-v1',game=new URL('little-star/',document.currentScript.src).href;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const seenKey='twiice-wonder-cinematic-seen-v4';
 let unlocked=false,dialog=null,previousCount=-1,seen=false;
@@ -11,15 +11,33 @@ readUnlock();
 const shortcut=document.createElement('a');shortcut.className='wonder-found';shortcut.href=game;shortcut.textContent='✦ WONDER FOUND';shortcut.hidden=!unlocked;shortcut.setAttribute('aria-label','Wonder Found: gioca a Little Star');document.body.append(shortcut);
 const replayLink=document.createElement('button');replayLink.type='button';replayLink.className='wonder-replay-link';replayLink.textContent='↻ Rivivi la magia';replayLink.hidden=true;document.body.append(replayLink);replayLink.addEventListener('click',()=>reveal(true));
 function remember(){unlocked=true;shortcut.hidden=false;for(const n of ['localStorage','sessionStorage'])try{window[n].setItem(key,'true')}catch{}}
-const style=document.createElement('style');style.textContent='.wonder-replay-link{position:fixed;left:3%;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 48px);z-index:50;padding:8px 13px;border:1px solid #c2fdc755;border-radius:30px;background:#10205aeb;color:#c2fdc7;font:11px Arial,sans-serif;cursor:pointer}.wonder-replay-link[hidden]{display:none!important}@media(max-width:600px){.wonder-replay-link{left:14px;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 44px)}}.secret-level-dialog.tw-cinema{width:100%;height:100dvh;max-width:none;max-height:none;inset:0;background:#050b23;color:#fff4d6;overflow:hidden}.tw-cinema canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.tw-cinema .tw-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,#03081977 100%);pointer-events:none}.tw-cinema .tw-mark{position:absolute;top:30px;left:50%;transform:translateX(-50%);font:500 10px/1.5 Arial,sans-serif;letter-spacing:5px;color:#fff4d6b3;white-space:nowrap}.tw-cinema .tw-caption{position:absolute;left:8%;right:8%;bottom:13%;text-align:center;pointer-events:none;font:italic 400 clamp(15px,2.1vw,22px)/1.45 Georgia,serif;color:#f3e6c9;letter-spacing:.2px;text-shadow:0 0 10px rgba(230,187,118,.18);opacity:0;transition:none}.tw-cinema .tw-controls{position:absolute;z-index:5;right:20px;top:20px;display:flex;gap:8px}.tw-cinema .tw-controls .secret-close{position:static;width:auto;height:auto;z-index:auto}.tw-cinema .tw-controls button,.tw-cinema .tw-replay{font:400 11px/1.4 Arial,sans-serif;color:#f9edce;background:rgba(7,17,42,.46);border:1px solid rgba(255,244,214,.16);border-radius:30px;padding:10px 15px;cursor:pointer;backdrop-filter:blur(10px)}.tw-cinema .tw-finish{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity 1.4s,transform 1.4s;pointer-events:none}.tw-cinema.tw-ready .tw-finish{opacity:1;visibility:visible;transform:none;pointer-events:auto}.tw-cinema.tw-revealing .tw-finish{visibility:visible;pointer-events:none;transition:none}.tw-cinema[open]{animation:tw-cinema-in .65s ease both}.tw-cinema[open]::backdrop{animation:tw-cinema-in .65s ease both}.tw-cinema.tw-departing::after{content:"";position:absolute;inset:0;background:#080f24;z-index:10;animation:tw-cinema-in .55s ease both;pointer-events:auto}@keyframes tw-cinema-in{from{opacity:0}to{opacity:1}}.tw-cinema .tw-eyebrow{font:500 10px/1.5 Arial,sans-serif;letter-spacing:4px;color:#e5ca87;margin:0 0 20px}.tw-cinema .tw-finish h2{position:static!important;inset:auto!important;margin:0!important;font:400 clamp(42px,8vw,95px)/1.05 Georgia,serif!important;letter-spacing:-.045em!important;color:#fff7e2!important;text-shadow:0 0 50px #e9c99166;opacity:1!important;transform:none!important}.tw-cinema .tw-finish h2 em{font-weight:400;color:#f5d992}.tw-cinema .tw-finish p:not(.tw-eyebrow){font:400 14px/1.7 Arial,sans-serif;color:#f6e8cd;margin:25px 0 30px}.tw-cinema .tw-enter{opacity:1;visibility:visible;transform:none;display:inline-block;justify-self:center;padding:16px 27px;background:#f7e0a0;color:#101c43!important;border-radius:40px;text-decoration:none;font:600 13px/1.3 Arial,sans-serif;box-shadow:0 0 36px #f4d68c55}.tw-cinema .tw-replay{justify-self:center;margin-top:18px}.tw-cinema button:focus-visible,.tw-cinema a:focus-visible{outline:2px solid #f7e0a0;outline-offset:4px}@media(max-width:600px){.tw-cinema .tw-mark{top:75px}.tw-cinema .tw-caption{bottom:17%}.tw-cinema .tw-controls{right:12px;top:14px}.tw-cinema .tw-finish h2{font-size:clamp(38px,11vw,76px)!important}}@media(prefers-reduced-motion:reduce){.tw-cinema *{transition:none!important;animation:none!important}.tw-cinema[open]::backdrop{animation:none!important}}';document.head.append(style);
+const style=document.createElement('style');style.textContent=`
+.wonder-replay-link{position:fixed;left:3%;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 48px);z-index:50;padding:8px 13px;border:1px solid #c2fdc755;border-radius:30px;background:#10205aeb;color:#c2fdc7;font:11px Arial,sans-serif;cursor:pointer}
+.wonder-replay-link[hidden]{display:none!important}
+.secret-level-dialog.tw-cinema{width:100%;height:100%;height:100dvh;max-width:none;max-height:none;inset:0;background:#050b23;color:#fff4d6;overflow:hidden}
+.tw-cinema canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tw-cinema .tw-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,#03081977 100%);pointer-events:none}
+.tw-cinema .tw-header{position:absolute;z-index:5;top:max(18px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tw-cinema .tw-mark{font:500 10px/1.5 Arial,sans-serif;letter-spacing:4px;color:#fff4d6b3;white-space:nowrap}
+.tw-cinema .tw-controls{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+.tw-cinema .tw-controls .secret-close{position:static;width:auto;height:auto;z-index:auto}
+.tw-cinema .tw-controls button{font:400 11px/1.4 Arial,sans-serif;color:#f9edce;background:rgba(7,17,42,.46);border:1px solid rgba(255,244,214,.16);border-radius:30px;padding:8px 13px;min-height:44px;min-width:44px;cursor:pointer;backdrop-filter:blur(10px)}
+.tw-cinema button:focus-visible{outline:2px solid #f7e0a0;outline-offset:3px}
+.tw-cinema[open],.tw-cinema[open]::backdrop{animation:tw-cinema-in .65s ease both}
+.tw-cinema.tw-departing::after{content:"";position:absolute;inset:0;background:#080f24;z-index:10;animation:tw-cinema-in .55s ease both;pointer-events:auto}
+@keyframes tw-cinema-in{from{opacity:0}to{opacity:1}}
+@media(max-width:600px){.wonder-replay-link{left:14px;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 44px)}.tw-cinema .tw-header{gap:8px}.tw-cinema .tw-mark{letter-spacing:2px}.tw-cinema .tw-controls button{padding:7px 10px;font-size:10px}}
+@media(max-width:350px){.tw-cinema .tw-header{justify-content:center}.tw-cinema .tw-controls{margin-left:0;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.tw-cinema,.tw-cinema *,.tw-cinema[open]::backdrop{transition:none!important;animation:none!important}}
+`;document.head.append(style);
 function reveal(forceMotion=false){
  if(dialog)return;
  const previousFocus=document.activeElement;
  const d=dialog=document.createElement('dialog');d.className='secret-level-dialog tw-cinema';d.setAttribute('aria-label','Wonder Found: il viaggio delle otto stelle');
- d.innerHTML='<canvas aria-hidden="true"></canvas><div class="tw-vignette"></div><div class="tw-mark">T W I I C E</div><div class="tw-controls"><button type="button" class="tw-sound" aria-pressed="false">♪ Audio off</button><button type="button" class="tw-skip">Salta</button><button type="button" class="tw-exit secret-close" aria-label="Chiudi animazione">×</button></div><div class="tw-caption" aria-hidden="true"></div><div class="tw-finish" inert><p class="tw-eyebrow">8 / 8 · WONDER FOUND</p><h2>Every great thing<br>starts <em>small.</em></h2><p>Hai trovato tutte le stelle.<br>Ora scopri ciò che hai reso possibile.</p><a class="tw-enter secret-enter" href="'+game+'">Entra in Little Star ↗</a><button type="button" class="tw-replay">Rivivi la magia</button></div>';
+ d.innerHTML='<canvas aria-hidden="true"></canvas><div class="tw-vignette"></div><header class="tw-header"><div class="tw-mark">T W I I C E</div><div class="tw-controls"><button type="button" class="tw-sound" aria-pressed="false">♪ Audio off</button><button type="button" class="tw-skip">Salta</button><button type="button" class="tw-exit secret-close" aria-label="Chiudi animazione">×</button></div></header>';
  document.body.append(d);try{d.showModal()}catch(error){d.remove();dialog=null;console.error('Wonder dialog:',error);return}document.body.classList.add('secret-is-open');remember();replayLink.hidden=false;
- const c=d.querySelector('canvas'),ctx=c.getContext('2d'),caption=d.querySelector('.tw-caption'),finish=d.querySelector('.tw-finish'),skip=d.querySelector('.tw-skip'),sound=d.querySelector('.tw-sound');
- let w=1,h=1,raf=0,start=0,done=false,lastCaption='',audio=null,master=null,isSound=false;
+ const c=d.querySelector('canvas'),ctx=c.getContext('2d'),skip=d.querySelector('.tw-skip'),sound=d.querySelector('.tw-sound');
+ let w=1,h=1,raf=0,start=0,done=false,departing=false,departureTimer=0,audio=null,master=null,isSound=false;
  const duration=8.4,TAU=Math.PI*2;
  let seed=8127;
  function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
@@ -69,20 +87,11 @@ function reveal(forceMotion=false){
  function clearAudio(){if(master&&audio){try{master.gain.cancelScheduledValues(audio.currentTime);master.gain.setTargetAtTime(0,audio.currentTime,.08)}catch{}}}
  function playMusic(offset){if(!audio||!isSound)return;clearAudio();master=audio.createGain();master.gain.value=.18;master.connect(audio.destination);const melody=[[0,60],[.45,67],[.9,72],[1.4,74],[1.9,76],[2.4,79],[2.9,77],[3.4,81],[3.85,84],[4.3,79],[4.9,86],[5.5,84],[6.2,79],[6.7,72],[7.05,76],[7.4,79],[7.75,84]];
  for(const [at,n] of melody){if(at<offset)continue;const s=audio.currentTime+at-offset,o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=440*2**((n-69)/12);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.22,s+.055);g.gain.exponentialRampToValueAtTime(.001,s+1.7);o.connect(g);g.connect(master);o.start(s);o.stop(s+1.8)}}
- function setCaption(t){
- const lines=[[.35,1.95,'Some things are waiting to be found.'],[1.95,3.75,'Together, they become something more.'],[3.75,5.45,'And then... everything changes.']];
- const line=lines.find(([a,b])=>t>=a&&t<b);
- const text=line?line[2]:'';
- if(text!==lastCaption){lastCaption=text;caption.textContent=text}
- caption.style.opacity=line?String(ease((t-line[0])/.35)*(1-ease((t-line[1]+.35)/.35))):'0';
- const f=ease((t-5.95)/1.65);if(f>0){d.classList.add('tw-revealing');finish.style.opacity=String(f);finish.style.transform='translateY('+((1-f)*12)+'px)'}
- }
- function complete(){cancelAnimationFrame(raf);raf=0;done=true;draw(duration);caption.style.opacity='0';d.classList.remove('tw-revealing');d.classList.add('tw-ready');finish.style.opacity='';finish.style.transform='';finish.inert=false;skip.hidden=true;d.querySelector('.tw-enter').focus({preventScroll:true})}
- function tick(now){const t=(now-start)/1000;if(t>=duration){complete();return}draw(t);setCaption(t);raf=requestAnimationFrame(tick)}
- function replay(){cancelAnimationFrame(raf);done=false;d.classList.remove('tw-ready','tw-revealing');finish.style.opacity='';finish.style.transform='';finish.inert=true;skip.hidden=false;lastCaption='';caption.textContent='';caption.style.opacity='0';start=performance.now();if((reduced.matches&&!forceMotion)||!ctx){complete();return}if(isSound)playMusic(0);raf=requestAnimationFrame(tick)}
+ function complete(){if(departing)return;cancelAnimationFrame(raf);raf=0;done=true;departing=true;clearAudio();d.classList.add('tw-departing');departureTimer=setTimeout(()=>location.assign(game),reduced.matches&&!forceMotion?0:550)}
+ function tick(now){const t=(now-start)/1000;if(t>=duration){complete();return}draw(t);raf=requestAnimationFrame(tick)}
+ function replay(){cancelAnimationFrame(raf);start=performance.now();if((reduced.matches&&!forceMotion)||!ctx){complete();return}if(isSound)playMusic(0);raf=requestAnimationFrame(tick)}
  sound.addEventListener('click',async()=>{if(isSound){isSound=false;clearAudio();sound.textContent='♪ Audio off';sound.setAttribute('aria-pressed','false');return}try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();await audio.resume();if(!d.isConnected)return;isSound=true;sound.textContent='♪ Audio on';sound.setAttribute('aria-pressed','true');if(!done)playMusic((performance.now()-start)/1000)}catch{sound.textContent='Audio non disponibile';sound.disabled=true}});
- let departing=false,departureTimer=0;d.querySelector('.tw-enter').addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||reduced.matches)return;e.preventDefault();if(departing)return;departing=true;clearAudio();d.classList.add('tw-departing');departureTimer=setTimeout(()=>location.assign(game),550)});
- skip.addEventListener('click',()=>{clearAudio();complete()});d.querySelector('.tw-replay').addEventListener('click',()=>{forceMotion=true;replay()});d.querySelector('.tw-exit').addEventListener('click',()=>d.close());
+ skip.addEventListener('click',complete);d.querySelector('.tw-exit').addEventListener('click',()=>d.close());
  const motionChanged=()=>{if(reduced.matches&&!done){clearAudio();complete()}};
  addEventListener('resize',resize);reduced.addEventListener('change',motionChanged);
  function cleanup(){clearTimeout(departureTimer);cancelAnimationFrame(raf);clearAudio();if(audio)audio.close().catch(()=>{});removeEventListener('resize',resize);reduced.removeEventListener('change',motionChanged);document.body.classList.remove('secret-is-open');d.remove();dialog=null;previousFocus?.focus?.()}
