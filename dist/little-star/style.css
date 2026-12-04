@@ -16,3 +16,28 @@ body[data-state="over"] .overlay{z-index:4;background:#080f24dc;padding:70px 20p
 .overlay .result-ranking small,.overlay #saveNote{display:block}
 
 @keyframes little-star-arrive{from{opacity:0}to{opacity:1}}.universe{animation:little-star-arrive .95s ease both}#joystick-knob{will-change:transform}@media(prefers-reduced-motion:reduce){.universe{animation:none}}
+
+/* Keep text in separate layout regions, including narrow phones and landscape. */
+.top-ui{left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));gap:8px;align-items:flex-start}
+.score-panel{min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
+.top-ui nav{flex:0 0 auto;align-items:center;gap:6px}
+.top-ui nav button,.top-ui nav a{white-space:nowrap;min-width:44px}
+.bottom-ui{left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right))}
+.metrics{gap:clamp(12px,4vw,50px)}
+.metrics span{min-width:0;overflow-wrap:anywhere}
+.overlay{min-width:0}
+body[data-state="intro"] .overlay{top:max(120px,calc(env(safe-area-inset-top) + 108px));bottom:max(16px,env(safe-area-inset-bottom));padding:16px max(16px,env(safe-area-inset-right)) 16px max(16px,env(safe-area-inset-left));justify-content:safe center;overflow-y:auto}
+body[data-state="intro"] .overlay>*{flex-shrink:0;max-width:100%}
+body[data-state="intro"] .overlay h2{font-size:clamp(26px,5.5vw,45px);line-height:1.13;overflow-wrap:anywhere;margin:0 0 12px}
+body[data-state="intro"] .overlay .legend{display:flex;flex-wrap:wrap;justify-content:center;line-height:1.5;margin:18px 0 0;gap:6px 10px}
+body[data-state="intro"] .overlay .legend .dot,body[data-state="intro"] .overlay .legend .stone{margin-left:3px;flex-shrink:0}
+body[data-state="over"] .overlay{justify-content:safe center;overflow-y:auto;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+body[data-state="over"] .overlay>*{flex-shrink:0;max-width:100%;overflow-wrap:anywhere}
+.save{flex-wrap:wrap;justify-content:center;max-width:100%}
+.save input{max-width:100%;flex:0 1 175px}
+.result-ranking li,dialog li{gap:10px}
+.result-ranking li span,dialog li span{min-width:0;overflow-wrap:anywhere}
+dialog{overflow-y:auto;padding:clamp(16px,4vw,30px)}
+@media(max-width:650px){.top-ui nav span{display:none}.top-ui nav button,.top-ui nav a{padding:9px;min-width:44px}.score-panel strong{font-size:clamp(20px,6.4vw,25px)}#stage{font-size:clamp(9px,2.7vw,12px);letter-spacing:.5px}.run{font-size:9px;letter-spacing:.4px}}
+@media(max-height:550px){body[data-state="intro"] .overlay{top:max(91px,calc(env(safe-area-inset-top) + 82px));bottom:max(8px,env(safe-area-inset-bottom));padding-top:8px;padding-bottom:8px}.score-panel strong{font-size:23px;margin:4px 0}.top-ui{top:max(8px,env(safe-area-inset-top))}#stage{font-size:11px;line-height:1.2}.run{font-size:9px}body[data-state="intro"] .overlay h2{font-size:clamp(23px,6.4vh,30px);margin-bottom:4px}body[data-state="intro"] .overlay .primary{padding:10px 20px;margin-top:6px}body[data-state="intro"] .overlay .legend{margin-top:8px;font-size:12px!important}.bottom-ui{bottom:max(8px,env(safe-area-inset-bottom))}}
+@media(max-width:340px){.top-ui{left:10px;right:10px}.top-ui nav{gap:3px}.top-ui nav button,.top-ui nav a{padding:7px}.metrics{gap:12px}.metrics b{font-size:17px}.overlay .legend{font-size:11px!important}}
