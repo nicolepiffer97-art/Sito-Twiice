@@ -55,3 +55,5 @@ dialog{overflow-y:auto;padding:clamp(16px,4vw,30px)}
 body:not([data-state="playing"]) #evolution,body:not([data-state="playing"]) #danger,body:not([data-state="playing"]) #powerup{display:none!important}
 @media(max-height:550px){#danger{top:78px;font-size:9px}#evolution{top:34%;font-size:17px}#powerup{bottom:94px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){#danger{animation:none}#evolution.show{animation:evolution-burst 2s linear both}}
+
+.bottom-ui #powerup{position:static;transform:none;width:max-content;max-width:100%;margin:0 auto 6px;bottom:auto;left:auto}
