@@ -14,3 +14,5 @@ body[data-state="over"] .overlay{z-index:4;background:#080f24dc;padding:70px 20p
 .result-ranking{width:min(100%,560px);max-height:55dvh;overflow-y:auto;text-align:left;margin:12px 0 18px}.result-ranking li{font-size:14px}.overlay>h2+ol{flex:none}#saveNote{max-width:360px;line-height:1.6;text-align:center}
 
 .overlay .result-ranking small,.overlay #saveNote{display:block}
+
+@keyframes little-star-arrive{from{opacity:0}to{opacity:1}}.universe{animation:little-star-arrive .95s ease both}#joystick-knob{will-change:transform}@media(prefers-reduced-motion:reduce){.universe{animation:none}}
