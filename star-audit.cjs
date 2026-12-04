@@ -17,8 +17,11 @@ assert.equal(await page.locator('.tw-caption,.tw-finish,.secret-enter').count(),
 const overlap=await page.locator('.tw-header').evaluate(el=>{const a=el.querySelector('.tw-mark').getBoundingClientRect(),b=el.querySelector('.tw-controls').getBoundingClientRect();return a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top});
 assert(!overlap,'cinematic controls overlap at '+width);
 if(width!==768)await page.locator('.tw-skip').click();
+await page.waitForFunction(()=>{const scene=document.querySelector('.tw-scene');const alpha=Number(scene?.style.opacity);return alpha>0&&alpha<1&&!!document.querySelector('.tw-game')?.contentDocument?.querySelector('#start')},{},{timeout:15000});
 await page.waitForURL('**/little-star/',{timeout:15000});
-assert(await page.locator('#start').isVisible());
+assert(await page.locator('.tw-game-active').isVisible());
+assert(await page.frameLocator('.tw-game').locator('#start').isVisible());
+assert(await page.locator('.tw-scene').isHidden());
 await page.goto(base+'progetti.html');assert.equal(await page.locator('#count').textContent(),'8');assert.equal(await page.locator('.secret-level-dialog').count(),0);
 assert(await page.locator('.wonder-replay-link').isVisible());await page.locator('.wonder-found').click();await page.waitForURL('**/little-star/');
 assert.deepEqual(errors,[]);console.log('PASS',width,'8/8, no captions or intermediate screen, direct entry, persistence');
