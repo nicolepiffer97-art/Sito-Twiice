@@ -5,8 +5,8 @@ const gl=canvas.getContext('webgl',{alpha:false,antialias:false});
 let state='intro',mass=1,score=0,elapsed=0,level=0,player={x:0,z:0,vx:0,vz:0},dust=[],hazards=[],keys=new Set(),pointer=null,last=0,saved=false;
 // Real evolutionary branches, compressed into arcade time. Mass is measured in game units.
 const phases={
- cloud:{name:'Nube molecolare',temp:null,color:[.65,.28,.18],size:.72,goal:2.2,min:6},
- proto:{name:'Protostella',temp:2500,color:[1,.24,.05],size:1,goal:4,min:12,power:'magnet'},
+ cloud:{name:'Nube molecolare',temp:null,color:[.65,.28,.18],size:.72,goal:2.2,min:8},
+ proto:{name:'Protostella',temp:2500,color:[1,.24,.05],size:1,goal:4,min:14,power:'magnet'},
  solar:{name:'Sequenza principale · solare',temp:5800,color:[1,.87,.49],size:1.12,goal:8,min:14,power:'shield'},
  massive:{name:'Sequenza principale · massiccia',temp:18000,color:[.24,.49,1],size:1.3,goal:8,min:14,power:'shield'},
  giant:{name:'Gigante rossa',temp:3700,color:[1,.14,.035],size:1.55,goal:10,min:16,power:'magnet'},
@@ -54,7 +54,7 @@ function drawSparkles(){const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Mat
 const massRadius=m=>Math.min(4.4,.70*Math.pow(m,.36));
 const radius=()=>Math.min(massRadius(visualMass)*visualSize,3.8,xBound()*.24);
 const xBound=()=>Math.min(32,Math.max(8,canvas.clientWidth/canvas.clientHeight*22));
-const targetReach=()=>radius()+Math.min(2.6,2.25+Math.log1p(visualMass)*.12)+(activePower('magnet')?.35:0);const reach=()=>Math.max(radius()+.7,visualReach||targetReach());const hazardRadius=h=>h.r*(h.star?1:.76);const threatening=h=>hazardRadius(h)>radius()+.035;
+const targetReach=()=>Math.min(5.5,radius()+Math.min(2.6,2.25+Math.log1p(visualMass)*.12)+(activePower('magnet')?.3:0));const reach=()=>Math.min(5.5,Math.max(radius()+.7,visualReach||targetReach()));const hazardRadius=h=>h.r*(h.star?1:.76);const threatening=h=>hazardRadius(h)>radius()+.035;
 const rnd=(a,b)=>a+Math.random()*(b-a);
 let runPromise=Promise.resolve(null);
 function openHall(){if(state==='choosing')return;if(state==='playing')pause();showRanking($('ranking'));$('hall').showModal()}
@@ -64,9 +64,9 @@ const entryZ=()=>elapsed<12?-48:-88;
 function recycle(h){h.danger=false;h.vx=0;h.vz=0;h.seed=rnd(1,90);if(h.star){h.mass=Math.random()<.65?rnd(.35,Math.max(.7,mass*.55)):rnd(Math.max(4,mass*1.3),Math.max(14,mass*1.8));h.r=massRadius(h.mass)}else{h.mass=rnd(Math.max(1.8,mass*.65),Math.max(4,mass*1.5));h.r=massRadius(h.mass)*1.1}
  const side=lastSide=-lastSide;if(!h.star){const large=Math.random()<.48;h.r=radius()*(large?rnd(1.48,1.9):rnd(.45,1.12));}h.r=Math.min(h.r,xBound()*.40);const edge=hazardRadius(h);h.x=side*rnd(xBound()*.12+edge,Math.max(xBound()*.12+edge,xBound()-edge-.4));h.z=entryZ()-h.r*2;const last=hazards.filter(other=>other!==h).reduce((z,other)=>Math.min(z,other.z-other.r-h.r-10-radius()*2),h.z);h.z=Math.min(h.z,last);}
 // Queue each recycled particle behind the incoming stream, never in a batch.
-function recycleDust(p){p.x=rnd(-xBound()*.64,xBound()*.64);const tail=dust.filter(other=>other!==p&&other.z<-50).reduce((z,other)=>Math.min(z,other.z),-50);p.z=Math.min(-54,tail-rnd(3.5,5.5));p.vx=0;p.vz=0;for(const h of hazards){if(Math.abs(p.x-h.x)<h.r+1&&Math.abs(p.z-h.z)<h.r+2)p.x=-Math.sign(h.x||1)*rnd(1,xBound()*.7)}}
+function recycleDust(p){p.x=rnd(-Math.min(xBound()*.64,12),Math.min(xBound()*.64,12));const tail=dust.filter(other=>other!==p&&other.z<-50).reduce((z,other)=>Math.min(z,other.z),-50);p.z=Math.min(-54,tail-rnd(3.5,5.5));p.vx=0;p.vz=0;for(const h of hazards){if(Math.abs(p.x-h.x)<h.r+1&&Math.abs(p.z-h.z)<h.r+2)p.x=-Math.sign(h.x||1)*rnd(1,xBound()*.7)}}
 function grow(amount,points){if(state!=='playing')return;const gain=amount*(activePower('harvest')?1.3:1);mass+=gain;phaseMatter+=gain;score+=points;checkEvolution()}
-function reset(){releaseTouch();mass=visualMass=1;phase='cloud';formationMass=0;phaseMatter=0;phaseSince=0;boost=null;shield=false;notice='';noticeUntil=0;warning=false;visualColor=[...current().color];visualSize=current().size;phaseEffects={cloud:1,nebula:0,supernova:0,black:0};pendingChoices=[];if($('power-choice').open)$('power-choice').close();visualReach=targetReach();score=0;elapsed=0;level=0;player={x:0,z:5,vx:0,vz:0};saved=false;distance=0;lastHud=-1;nextEncounter=1.5;sparks=[];hazards=[];dust=[];$('evolution').classList.remove('show');$('danger').hidden=true;$('powerup').hidden=true;for(let i=0;i<18;i++){const p={y:rnd(-.2,.2),vx:0,vz:0};if(i<10){p.x=[.12,-.14,.20,-.26,.08,-.13,.3,-.25,.21,-.18][i]*xBound();p.z=[3,-2,-7,-13,-19,-25,-31,-37,-43,-49][i]}else recycleDust(p);dust.push(p)}hud()}
+function reset(){releaseTouch();mass=visualMass=1;phase='cloud';formationMass=0;phaseMatter=0;phaseSince=0;boost=null;shield=false;notice='';noticeUntil=0;warning=false;visualColor=[...current().color];visualSize=current().size;phaseEffects={cloud:1,nebula:0,supernova:0,black:0};pendingChoices=[];if($('power-choice').open)$('power-choice').close();visualReach=targetReach();score=0;elapsed=0;level=0;player={x:0,z:5,vx:0,vz:0};saved=false;distance=0;lastHud=-1;nextEncounter=1.5;sparks=[];hazards=[];dust=[];$('evolution').classList.remove('show');$('danger').hidden=true;$('powerup').hidden=true;for(let i=0;i<18;i++){const p={y:rnd(-.2,.2),vx:0,vz:0};if(i<10){p.x=[.12,-.14,.20,-.26,.08,-.13,.3,-.25,.21,-.18][i]*Math.min(11,xBound());p.z=[3,-2,-7,-13,-19,-25,-31,-37,-43,-49][i]}else recycleDust(p);dust.push(p)}hud()}
 function populate(){if(elapsed<nextEncounter)return;const cap=canvas.clientWidth<650?2:3;if(hazards.length>=cap)return;const star=elapsed>=22&&level>=2&&hazards.every(h=>!h.star);const h={star};recycle(h);hazards.push(h);nextEncounter=elapsed+Math.max(3.8,6-level*.35)}
 
 function start(){runPromise=beginRun().catch(()=>null);reset();state='playing';document.body.dataset.state='playing';$('overlay').hidden=true;$('pause').disabled=false;$('pause-panel').hidden=true;$('pause').textContent='Ⅱ';keys.clear();pointer=null;canvas.focus();$('message').textContent='';}
