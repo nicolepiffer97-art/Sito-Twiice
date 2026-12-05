@@ -74,3 +74,14 @@ body:not([data-state="playing"]) #evolution,body:not([data-state="playing"]) #da
 .power-card small{font-size:10px;color:var(--mint)}
 @media(max-width:530px){#power-options{grid-template-columns:1fr;gap:8px}.power-card{min-height:0;display:grid;grid-template-columns:34px minmax(0,1fr);text-align:left;padding:12px;gap:3px 8px}.power-card .power-icon{grid-row:1/4;align-self:center;text-align:center}.power-card strong,.power-card span:not(.power-icon),.power-card small{grid-column:2}.choice-hint{margin-bottom:13px}}
 @media(max-height:500px) and (min-width:531px){#power-choice{padding:14px}.choice-hint{margin-bottom:10px}.power-card{min-height:116px;padding:8px;gap:5px}.power-card .power-icon{font-size:22px}#choice-title{font-size:25px;margin:6px 0}}
+
+/* Horizon: one independently tracked arrow for each incoming off-screen threat. */
+#horizon{position:absolute;z-index:5;pointer-events:none;top:max(3px,env(safe-area-inset-top));left:0;right:0;height:20px;display:none}
+body.has-horizon[data-state="playing"] #horizon{display:block}
+.horizon-arrow{position:absolute;top:3px;width:13px;height:13px;transform:translateX(-50%);color:#ff6969;filter:drop-shadow(0 0 5px currentColor);transition:left .08s linear}
+.horizon-arrow::before{content:"";position:absolute;inset:0;background:currentColor;clip-path:polygon(0 0,50% 35%,100% 0,100% 39%,50% 100%,0 39%)}
+.horizon-arrow[data-kind="star"]{color:#ffae82}.horizon-arrow[data-kind="black"]{color:#ff547c}
+body.has-horizon .top-ui{top:max(40px,calc(env(safe-area-inset-top) + 32px))}
+body.has-horizon #danger{top:max(143px,calc(env(safe-area-inset-top) + 132px))}
+@media(max-height:550px){body.has-horizon .top-ui{top:max(28px,calc(env(safe-area-inset-top) + 25px))}body.has-horizon #danger{top:max(99px,calc(env(safe-area-inset-top) + 90px))}}
+@media(prefers-reduced-motion:reduce){.horizon-arrow{transition:none}}
