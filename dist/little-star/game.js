@@ -68,7 +68,7 @@ $('power-choice').addEventListener('cancel',e=>e.preventDefault());$('hallBtn').
 // Objects are already offscreen before they reach the camera.
 const MAX_HAZARDS=30,SHADER_HAZARDS=11;
 const stellarTypes=['proto','solar','massive','giant','supergiant','white','neutron','nebula','supernova','cloud','black'];
-let waveIndex=0,safeLane=0,stellarIndex=0,hazardSerial=0,blocks=[],nextBlock=24;
+let waveIndex=0,safeLane=0,laneDirection=1,stellarIndex=0,hazardSerial=0,blocks=[],nextBlock=24;
 function difficulty(){return level*.85+Math.max(0,(elapsed-20)/35)+Math.max(0,sector-1)*.65}
 function waveGap(){return Math.min(xBound()*.48,Math.max(2.4,radius()+1.65))}
 function entryZ(){return waveIndex===0?-48:waveIndex===1?-82:-132}
@@ -80,12 +80,11 @@ function spawnWave(){
  const separation=Math.max(11,25-d*2.1);
  if(front<z+separation)return false;
  const laneLimit=Math.max(0,bound-gap-1.6),oldLane=safeLane;
- const target=Math.sin(waveIndex*1.14)*laneLimit*.82;
- safeLane=Math.max(-laneLimit,Math.min(laneLimit,oldLane+Math.max(-2.8,Math.min(2.8,target-oldLane))));
+ const step=Math.min(level>=2?3.1:1.55,laneLimit*.45);safeLane=oldLane+laneDirection*step;if(Math.abs(safeLane)>=laneLimit){safeLane=Math.max(-laneLimit,Math.min(laneLimit,safeLane));laneDirection*=-1}
  const field=level>=1&&(waveIndex%4===2||level>=3&&waveIndex%4===0);
- const desired=field?Math.min(8,3+Math.floor(d*.8)):Math.min(4,1+Math.floor(d*.47));
+ const desired=field?Math.min(9,4+Math.floor(d*.9)):Math.min(5,1+Math.floor(d*.57));
  const count=Math.min(capacity-live.length,desired),row=[];
- const stellarWave=level>=1&&!field&&waveIndex%3===1;
+ const stellarWave=level>=1&&!field&&(level>=3||waveIndex%3===1);
  for(let i=0;i<count;i++){
   const type=stellarWave&&i===0?stellarTypes[stellarIndex%stellarTypes.length]:null;
   const h={id:++hazardSerial,star:!!type&&type!=='black',black:type==='black',type,danger:false,seed:rnd(1,90),vx:0,vz:0,z:z+(field?(i%3)*3.2:i*.55),wave:waveIndex,field};
@@ -110,7 +109,7 @@ function updateBlocks(dt,dustSpeed){spawnBlock();for(const b of blocks){b.z+=dus
 // Queue each recycled particle behind the incoming stream, never in a batch.
 function recycleDust(p){p.x=rnd(-Math.min(xBound()*.64,12),Math.min(xBound()*.64,12));const tail=dust.filter(other=>other!==p&&other.z<-50).reduce((z,other)=>Math.min(z,other.z),-50);p.z=Math.min(-54,tail-rnd(3.5,5.5));p.vx=0;p.vz=0;for(const h of hazards){if(!h.dead&&Math.abs(p.x-h.x)<h.r+1&&Math.abs(p.z-h.z)<h.r+2)p.x=-Math.sign(h.x||1)*rnd(1,xBound()*.7)}}
 function grow(amount,points){if(state!=='playing')return;const gain=amount*(1+perk('harvest',.4));mass+=gain;phaseMatter+=gain;score+=points;checkEvolution()}
-function reset(){releaseTouch();mass=visualMass=1;phase='cloud';formationMass=0;phaseMatter=0;phaseSince=0;shieldUntil=0;shield=false;upgrades={};sector=0;waveIndex=0;safeLane=0;stellarIndex=0;hazardSerial=0;blocks=[];nextBlock=24;document.body.classList.remove('has-horizon');$('horizon').replaceChildren();notice='';noticeUntil=0;warning=false;visualColor=[...current().color];visualSize=current().size;phaseEffects={cloud:1,nebula:0,supernova:0,black:0};pendingChoices=[];if($('power-choice').open)$('power-choice').close();visualReach=targetReach();score=0;elapsed=0;level=0;player={x:0,z:5,vx:0,vz:0};saved=false;distance=0;lastHud=-1;nextEncounter=1.5;sparks=[];hazards=[];dust=[];$('evolution').classList.remove('show');$('danger').hidden=true;$('powerup').hidden=true;for(let i=0;i<18;i++){const p={y:rnd(-.2,.2),vx:0,vz:0};if(i<10){p.x=[.12,-.14,.20,-.26,.08,-.13,.3,-.25,.21,-.18][i]*Math.min(11,xBound());p.z=[3,-2,-7,-13,-19,-25,-31,-37,-43,-49][i]}else recycleDust(p);dust.push(p)}hud()}
+function reset(){releaseTouch();mass=visualMass=1;phase='cloud';formationMass=0;phaseMatter=0;phaseSince=0;shieldUntil=0;shield=false;upgrades={};sector=0;waveIndex=0;safeLane=0;laneDirection=1;stellarIndex=0;hazardSerial=0;blocks=[];nextBlock=24;document.body.classList.remove('has-horizon');$('horizon').replaceChildren();notice='';noticeUntil=0;warning=false;visualColor=[...current().color];visualSize=current().size;phaseEffects={cloud:1,nebula:0,supernova:0,black:0};pendingChoices=[];if($('power-choice').open)$('power-choice').close();visualReach=targetReach();score=0;elapsed=0;level=0;player={x:0,z:5,vx:0,vz:0};saved=false;distance=0;lastHud=-1;nextEncounter=1.5;sparks=[];hazards=[];dust=[];$('evolution').classList.remove('show');$('danger').hidden=true;$('powerup').hidden=true;for(let i=0;i<18;i++){const p={y:rnd(-.2,.2),vx:0,vz:0};if(i<10){p.x=[.12,-.14,.20,-.26,.08,-.13,.3,-.25,.21,-.18][i]*Math.min(11,xBound());p.z=[3,-2,-7,-13,-19,-25,-31,-37,-43,-49][i]}else recycleDust(p);dust.push(p)}hud()}
 function populate(){hazards=hazards.filter(h=>!h.dead&&h.z<45+h.r);if(elapsed<nextEncounter)return;if(spawnWave())nextEncounter=elapsed+Math.max(.95,5.3-difficulty()*.83);else nextEncounter=elapsed+.3}
 
 function start(){runPromise=beginRun().catch(()=>null);reset();state='playing';document.body.dataset.state='playing';$('overlay').hidden=true;$('pause').disabled=false;$('pause-panel').hidden=true;$('pause').textContent='Ⅱ';keys.clear();pointer=null;canvas.focus();$('message').textContent='';}
