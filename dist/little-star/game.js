@@ -60,9 +60,9 @@ function drawSparkles(){const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Mat
 const massRadius=m=>.70+.76*(1-Math.exp(-Math.log1p(Math.max(0,m-1))*.29));
 const radius=()=>Math.min(massRadius(visualMass)*visualSize,1.9,xBound()*.24);
 const xBound=()=>Math.min(32,Math.max(8,canvas.clientWidth/canvas.clientHeight*22));
-const targetReach=()=>Math.min(5.5,radius()+Math.min(2.6,2.25+Math.log1p(visualMass)*.12)+perk('magnet',.2));const reach=()=>Math.min(5.5,Math.max(radius()+.7,visualReach||targetReach()));const hazardRadius=h=>h.r*(h.star||h.black?1:.76);const threatening=h=>!!h.black||hazardRadius(h)>radius()+.035;
-function gravityField(h){if(!h.black&&!h.star)return 0;const ratio=hazardRadius(h)/Math.max(.3,radius());return hazardRadius(h)+Math.min(h.black?12:9,(h.black?6:3)+ratio*2.6)}
-function gravityPull(h,d){const field=gravityField(h);if(!field||d>=field)return 0;const ratio=hazardRadius(h)/Math.max(.3,radius()),strength=Math.min(h.black?13:10,(h.black?7:4)*Math.pow(ratio,.85));const u=Math.max(0,1-d/field);return strength*Math.pow(u,.7)*(1-perk('pulse',.5))}
+const targetReach=()=>Math.min(5.5,radius()+Math.min(2.8,2.45+Math.log1p(visualMass)*.12)+perk('magnet',.2));const reach=()=>Math.min(5.5,Math.max(radius()+.7,visualReach||targetReach()));const hazardRadius=h=>h.r*(h.star||h.black?1:.76);const threatening=h=>!!h.black||hazardRadius(h)>radius()+.035;
+function gravityField(h){if(!h.black&&!h.star)return 0;const ratio=hazardRadius(h)/Math.max(.3,radius());return hazardRadius(h)+1.08*Math.min(h.black?12:9,(h.black?6:3)+ratio*2.6)}
+function gravityPull(h,d){const field=gravityField(h);if(!field||d>=field)return 0;const ratio=hazardRadius(h)/Math.max(.3,radius()),strength=Math.min(h.black?13:10,(h.black?7:4)*Math.pow(ratio,.85));const u=Math.max(0,1-d/field);return strength*1.20*Math.pow(u,.7)*(1-perk('pulse',.5))}
 const rnd=(a,b)=>a+Math.random()*(b-a);
 // Distances are representative astronomical milestones, compressed into arcade time.
 // Planet distances vary with orbital positions. This is a symbolic route, not a physical trajectory.
@@ -160,7 +160,7 @@ function blockInterval(){return Math.max(4.5,19-Math.min(14.5,level*2.15+sector*
 function blockCapacity(){return Math.min(7,2+Math.floor(level/2)+Math.floor(sector/3))}
 function blockReward(){return {matter:1.3+Math.min(3.2,level*.27+sector*.08),points:35+Math.min(145,level*9+sector*3)}}
 function spawnBlock(){if(level<1||elapsed<nextBlock||blocks.length>=blockCapacity())return;const count=Math.min(blockCapacity()-blocks.length,level>=5&&Math.random()<.35?2:1);for(let i=0;i<count;i++){const x=Math.max(-xBound()+1,Math.min(xBound()-1,safeLane+rnd(-2,2)+(i?2.8:0)));blocks.push({x,z:-72-i*7,vx:0,vz:0,seed:rnd(0,6.28),...blockReward()})}const interval=blockInterval();nextBlock=elapsed+rnd(interval*.8,interval*1.2)}
-function updateBlocks(dt,dustSpeed){spawnBlock();for(const b of blocks){b.z+=dustSpeed*dt;const dx=player.x-b.x,dz=player.z-b.z,d=Math.hypot(dx,dz);if(d<reach()+.4){const a=16*(1-d/(reach()+1))*(1+perk('magnet',.5));b.vx+=dx/Math.max(.1,d)*a*dt;b.vz+=dz/Math.max(.1,d)*a*dt}b.vx*=Math.exp(-dt);b.vz*=Math.exp(-dt);b.x+=b.vx*dt;b.z+=b.vz*dt;if(Math.hypot(player.x-b.x,player.z-b.z)<radius()+.9){b.dead=true;const {points,matter}=b;collectSpark(b.x,b.z);grow(matter,points);announce('✦ MATERIA CONDENSATA · +'+points+' PT · +'+matter.toFixed(1)+' MASSA',3);if(state!=='playing')break}}blocks=blocks.filter(b=>!b.dead&&b.z<45)}
+function updateBlocks(dt,dustSpeed){spawnBlock();for(const b of blocks){b.z+=dustSpeed*dt;const dx=player.x-b.x,dz=player.z-b.z,d=Math.hypot(dx,dz);if(d<reach()+.4){const a=18.4*(1-d/(reach()+1))*(1+perk('magnet',.5));b.vx+=dx/Math.max(.1,d)*a*dt;b.vz+=dz/Math.max(.1,d)*a*dt}b.vx*=Math.exp(-dt);b.vz*=Math.exp(-dt);b.x+=b.vx*dt;b.z+=b.vz*dt;if(Math.hypot(player.x-b.x,player.z-b.z)<radius()+.9){b.dead=true;const {points,matter}=b;collectSpark(b.x,b.z);grow(matter,points);announce('✦ MATERIA CONDENSATA · +'+points+' PT · +'+matter.toFixed(1)+' MASSA',3);if(state!=='playing')break}}blocks=blocks.filter(b=>!b.dead&&b.z<45)}
 
 // Queue each recycled particle behind the incoming stream, never in a batch.
 function recycleDust(p){p.x=rnd(-Math.min(xBound()*.64,12),Math.min(xBound()*.64,12));const tail=dust.filter(other=>other!==p&&other.z<-50).reduce((z,other)=>Math.min(z,other.z),-50);p.z=Math.min(-54,tail-rnd(3.5,5.5));p.vx=0;p.vz=0;for(const h of hazards){if(!h.dead&&Math.abs(p.x-h.x)<h.r+1&&Math.abs(p.z-h.z)<h.r+2)p.x=-Math.sign(h.x||1)*rnd(1,xBound()*.7)}}
@@ -185,10 +185,10 @@ for(const h of hazards){if(h.dead)continue;h.z+=cruise*dt;if(h.z>45+h.r){recycle
  if(gravityRange&&d<gravityRange){const pull=gravityPull(h,d);pullX+=dx/Math.max(.1,d)*pull;pullZ+=dz/Math.max(.1,d)*pull}
  h.danger=dangerous&&d<hr+radius()+8+perk('insight',4);if(h.danger){warning=true;if(h.black)warningLabel='⚠ BUCO NERO · ATTRAZIONE GRAVITAZIONALE';else if(h.star&&!warningLabel.includes('BUCO NERO'))warningLabel='⚠ '+(phases[h.type]?.name||'STELLA MASSICCIA').toUpperCase()+' · ATTRAZIONE'}
  if(d<hr+radius()*.8){if(!dangerous){const bonus=h.star?Math.round(12+h.mass*3):6;collectSpark(h.x,h.z);recycle(h);grow(h.star?Math.min(1.8,h.mass*.18):.22,bonus);if(state!=='playing')return;announce(h.star?'✦ STELLA ASSORBITA':'✦ ASTEROIDE ASSORBITO')}else if(shield){shield=false;shieldUntil=0;collectSpark(h.x,h.z);announce('✦ SCUDO STELLARE UTILIZZATO');recycle(h)}else{explode(h.black?'Catturata da un buco nero':h.star?'Catturata da una stella più grande':'Collisione con un asteroide più grande');return}}}
-const pull=Math.hypot(pullX,pullZ),maxPull=speed*.82,scale=pull>maxPull?maxPull/pull:1;player.vx+=pullX*scale*response;player.vz+=pullZ*scale*response;$('danger').textContent=warningLabel;
+const pull=Math.hypot(pullX,pullZ),maxPull=speed*.90,scale=pull>maxPull?maxPull/pull:1;player.vx+=pullX*scale*response;player.vz+=pullZ*scale*response;$('danger').textContent=warningLabel;
 
 player.x=Math.max(-xBound(),Math.min(xBound(),player.x+player.vx*dt));player.z=Math.max(-24,Math.min(24,player.z+player.vz*dt));
-const dustSpeed=6.5+Math.min(elapsed/40,3.8);for(const p of dust){p.z+=dustSpeed*dt;if(p.z>40){recycleDust(p)}const dx=player.x-p.x,dz=player.z-p.z,d=Math.hypot(dx,dz);if(d<reach()){const acc=(17+Math.min(5,Math.sqrt(mass)*1.5))*(1-d/(reach()+.9))*(1+perk('magnet',.5));p.vx+=dx/Math.max(d,.1)*acc*dt;p.vz+=dz/Math.max(d,.1)*acc*dt}p.vx*=Math.exp(-dt*.85);p.vz*=Math.exp(-dt*.85);p.x+=p.vx*dt;p.z+=p.vz*dt;for(const h of hazards){if(h.dead)continue;const dx=p.x-h.x,dz=p.z-h.z,distance=Math.hypot(dx,dz),clearance=h.r+.4;if(distance<clearance){p.x=h.x+(dx||1)/Math.max(distance,.01)*clearance;p.z=h.z+dz/Math.max(distance,.01)*clearance}}if(Math.hypot(player.x-p.x,player.z-p.z)<radius()+.85){collectSpark(p.x,p.z);grow(.55+Math.min(1.3,level*.115+sector*.035),3+level);recycleDust(p);if(state!=='playing')return;}}
+const dustSpeed=6.5+Math.min(elapsed/40,3.8);for(const p of dust){p.z+=dustSpeed*dt;if(p.z>40){recycleDust(p)}const dx=player.x-p.x,dz=player.z-p.z,d=Math.hypot(dx,dz);if(d<reach()){const acc=1.15*(17+Math.min(5,Math.sqrt(mass)*1.5))*(1-d/(reach()+.9))*(1+perk('magnet',.5));p.vx+=dx/Math.max(d,.1)*acc*dt;p.vz+=dz/Math.max(d,.1)*acc*dt}p.vx*=Math.exp(-dt*.85);p.vz*=Math.exp(-dt*.85);p.x+=p.vx*dt;p.z+=p.vz*dt;for(const h of hazards){if(h.dead)continue;const dx=p.x-h.x,dz=p.z-h.z,distance=Math.hypot(dx,dz),clearance=h.r+.4;if(distance<clearance){p.x=h.x+(dx||1)/Math.max(distance,.01)*clearance;p.z=h.z+dz/Math.max(distance,.01)*clearance}}if(Math.hypot(player.x-p.x,player.z-p.z)<radius()+.85){collectSpark(p.x,p.z);grow(.55+Math.min(1.3,level*.115+sector*.035),3+level);recycleDust(p);if(state!=='playing')return;}}
 updateBlocks(dt,dustSpeed);if(state!=='playing')return;
 for(let i=0;i<dust.length;i++)for(let j=i+1;j<dust.length;j++){const a=dust[i],b=dust[j],dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);if(d<.4){const shift=(.4-d)/2;a.x-=(dx||.1)/Math.max(d,.1)*shift;b.x+=(dx||.1)/Math.max(d,.1)*shift;a.z-=dz/Math.max(d,.1)*shift;b.z+=dz/Math.max(d,.1)*shift}}
 if(elapsed-lastHud>=.075){hud();lastHud=elapsed}}
@@ -237,7 +237,10 @@ function makePlanetAtlas(){
  if(a.crater){for(let j=0;j<27;j++){let px=(rand()-.5)*r*2,py=(rand()-.5)*r*2,rr=1.5+rand()*5;x.fillStyle=a.dark+'50';x.beginPath();x.ellipse(px,py,rr,rr*.8,-.4,0,Math.PI*2);x.fill();x.strokeStyle=a.light+'48';x.lineWidth=.6;x.stroke()}}
  if(a.sun){for(let j=0;j<110;j++){x.fillStyle=j%3?'#fff5b92b':'#9e441d36';x.beginPath();x.arc((rand()-.5)*2*r,(rand()-.5)*2*r,.8+rand()*3,0,Math.PI*2);x.fill()}}
  const shade=x.createLinearGradient(-r,-r,r,r);shade.addColorStop(0,'#00000000');shade.addColorStop(.5,'#00000012');shade.addColorStop(1,'#010512b8');x.fillStyle=shade;x.fillRect(-r,-r,r*2,r*2);x.restore();
- if(a.rings){x.save();x.rotate(-.30);for(let n=0;n<6;n++){x.strokeStyle=n%2?'#b9a17cb0':'#e5d5adb0';x.lineWidth=2;x.beginPath();x.ellipse(0,0,43+n*2.7,13+n*.9,0,0,Math.PI);x.stroke()}x.restore()}x.restore()});return c
+ if(a.rings){x.save();x.rotate(-.30);for(let n=0;n<6;n++){x.strokeStyle=n%2?'#b9a17cb0':'#e5d5adb0';x.lineWidth=2;x.beginPath();x.ellipse(0,0,43+n*2.7,13+n*.9,0,0,Math.PI);x.stroke()}x.restore()}x.restore()});
+ // Bake depth-of-field into the atlas once; no runtime blur or extra shader samples.
+ const soft=document.createElement('canvas');soft.width=soft.height=atlasSide;const out=soft.getContext('2d');const tileCanvas=document.createElement('canvas');tileCanvas.width=tileCanvas.height=48;const mini=tileCanvas.getContext('2d');mini.imageSmoothingEnabled=true;mini.imageSmoothingQuality='high';out.imageSmoothingEnabled=true;out.imageSmoothingQuality='high';
+ for(let i=0;i<planetKinds.length;i++){const px=(i%4)*planetCells,py=Math.floor(i/4)*planetCells;mini.clearRect(0,0,48,48);mini.drawImage(c,px,py,planetCells,planetCells,0,0,48,48);out.drawImage(tileCanvas,0,0,48,48,px,py,planetCells,planetCells)}return soft
 }
 function uploadTexture(image,unit,repeat){const tex=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,repeat?gl.REPEAT:gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,repeat?gl.REPEAT:gl.CLAMP_TO_EDGE);return tex}
 function updatePlanetUniforms(){
@@ -248,10 +251,12 @@ function updatePlanetUniforms(){
  for(let j=0;j<journeyStops.length&&slot<2;j++){
   const kind=journeyStops[j][3],tile=planetKinds.indexOf(kind);if(tile<0)continue;
   const delta=progress-j;if(delta<-.82||delta>.72)continue;
-  const u=clamp((delta+.82)/1.54),side=j%2===0?-1:1,bodySize=kind==='sun'?1.28:kind==='moon'||kind==='mercury'?.72:kind==='jupiter'?1.14:1;
-  const r=(.034+.23*Math.pow(u,1.65))*bodySize*Math.min(1,Math.max(.67,aspect*1.6));
-  const opacity=smooth((delta+.82)/.32)*(1-smooth((delta-.25)/.47))*.83;
-  const px=side*aspect*(.18+.95*Math.pow(u,1.25)),py=.88-1.6*u;
+  const u=clamp((delta+.82)/1.54),side=j%2===0?-1:1,bodySize=kind==='sun'?1.24:kind==='moon'||kind==='mercury'?.83:kind==='jupiter'?1.15:kind==='saturn'?1.2:1;
+  // Monumental distant bodies: cover much of the sky at passage, then drift beyond the edge.
+  const r=(.15+.93*Math.pow(u,1.22))*bodySize;
+  const opacity=smooth((delta+.82)/.32)*(1-smooth((delta-.32)/.40))*.76;
+  const exit=smooth((delta-.05)/.67);
+  const px=side*(aspect*(.25+.35*u)+exit*(aspect*.8+r*.82)),py=.58-.42*u-.18*exit;
   planetUniform.set([px,py,r,opacity],slot*4);
   planetTiles.set([tile%4,Math.floor(tile/4)],slot*2);slot++;
  }
@@ -265,7 +270,7 @@ void main(){
  vec3 col=vec3(.010,.017,.039);float neb=exp(-length(q-vec2(-.4,-.1))*1.7);col+=envTint*neb;
  float lane=exp(-abs(uv.y+.57*uv.x+.15+.09*sin(uv.x*5.))*4.3);float haze=texture2D(surfaceMap,uv*.35+.5).r;col+=envTint*envShape.x*lane*(.22+haze*.73);
  vec2 st=(uv+vec2(0.,travel*.0015))*vec2(size.x/3.,size.y/3.);float star=step(1.-.004*envShape.z,hash2(floor(st)))*pow(max(0.,1.-length(fract(st)-.5)*2.),4.);col+=star*vec3(.5,.65,.8);
- for(int j=0;j<2;j++){vec4 p=fly[j];if(p.z>0.&&p.w>0.){vec2 k=(q-p.xy)/(p.z*2.)+.5;if(k.x>0.&&k.x<1.&&k.y>0.&&k.y<1.){k.y=1.-k.y;vec4 image=texture2D(planetAtlas,(tile[j]+clamp(k,vec2(.004),vec2(.996)))*.25);col=mix(col,image.rgb*.72,image.a*p.w);}}}
+ for(int j=0;j<2;j++){vec4 p=fly[j];if(p.z>0.&&p.w>0.){vec2 k=(q-p.xy)/(p.z*2.)+.5;if(k.x>0.&&k.x<1.&&k.y>0.&&k.y<1.){k.y=1.-k.y;vec4 image=texture2D(planetAtlas,(tile[j]+clamp(k,vec2(.004),vec2(.996)))*.25);col=mix(col,image.rgb*.63+envTint*.22,image.a*p.w);}}}
  float closest=1000.;vec3 surface=col,glow=vec3(0.);
  // Analytic sphere intersections replace iterative ray marching. A cached
  // seamless texture supplies granulation; only two inexpensive samples per hit.
