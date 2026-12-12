@@ -1,7 +1,7 @@
 window.TWIICE_PROJECTS=[
   {
   "id": "disney-adv",
-  "title": "Disney ADV | Snow White",
+  "title": "The Poisoned Apple",
   "subtitle": "La storia di una mela, raccontata un’inquadratura alla volta.",
   "category": "Immagini e movimento",
   "kind": "Visual development · Advertising",
