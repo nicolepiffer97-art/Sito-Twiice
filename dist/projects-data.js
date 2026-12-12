@@ -8,10 +8,10 @@ window.TWIICE_PROJECTS=[
   "context": "Dal portfolio di Nicole Piffer · Progetto in sviluppo",
   "author": "Nicole Piffer",
   "layout": "disney",
-  "image": "assets/disney-adv/cover.svg",
+  "image": "assets/disney-adv/cover.jpg",
   "imageClass": "landscape",
-  "detailImage": "assets/disney-adv/cover.svg",
-  "detailAlt": "Key visual provvisorio con una mela rossa",
+  "detailImage": "assets/disney-adv/cover.jpg",
+  "detailAlt": "Key visual della Regina e della mela avvelenata",
   "description": "Una reinterpretazione di Biancaneve dal punto di vista della mela avvelenata, sviluppata attraverso storyboard, character design e visual development.",
   "contribution": "Regia visiva, storyboard, sviluppo dei personaggi e delle atmosfere, con un workflow di illustrazione digitale e AI generativa.",
   "tags": [
