@@ -1,5 +1,28 @@
 window.TWIICE_PROJECTS=[
   {
+  "id": "disney-adv",
+  "title": "Disney ADV | Snow White",
+  "subtitle": "La storia di una mela, raccontata un’inquadratura alla volta.",
+  "category": "Immagini e movimento",
+  "kind": "Visual development · Advertising",
+  "context": "Dal portfolio di Nicole Piffer · Progetto in sviluppo",
+  "author": "Nicole Piffer",
+  "layout": "disney",
+  "image": "assets/disney-adv/cover.svg",
+  "imageClass": "landscape",
+  "detailImage": "assets/disney-adv/cover.svg",
+  "detailAlt": "Key visual provvisorio con una mela rossa",
+  "description": "Un racconto visivo ispirato a Biancaneve, in cui la mela guida il percorso narrativo.",
+  "contribution": "Sviluppo delle inquadrature, storyboard, character design e ricerca visiva.",
+  "tags": [
+    "Visual storytelling",
+    "Storyboard",
+    "Character design",
+    "ComfyUI"
+  ],
+  "gallery": []
+},
+  {
     "id": "astrocane",
     "title": "Astrocane",
     "subtitle": "Un piccolo cane. Un universo di possibilità.",
