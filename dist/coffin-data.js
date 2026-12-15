@@ -31,89 +31,89 @@ window.TWIICE_PROJECTS.push({
   ],
   "gallery": [
     {
-      "image": "assets/the-coffin/01.webp",
-      "thumbnail": "assets/the-coffin/01-thumb.webp",
-      "caption": "1 - Clock Tower.jpg",
+      "image": "assets/the-coffin/01.webp?v=20261216-gallery",
+      "thumbnail": "assets/the-coffin/01-thumb.webp?v=20261216-gallery",
+      "caption": "Clock Tower",
       "width": 1920,
       "height": 1080,
-      "source": "https://drive.google.com/file/d/1GG1hlNSkEXMzQW5ytF8dpJkuvI-qQAU_/view"
+      "source": "https://drive.google.com/file/d/1FPqltVUXp5dDaAW3ORsIS6RvVpaNxF8V/view"
     },
     {
-      "image": "assets/the-coffin/02.webp",
-      "thumbnail": "assets/the-coffin/02-thumb.webp",
-      "caption": "2 - Mayhew.jpg",
+      "image": "assets/the-coffin/02.webp?v=20261216-gallery",
+      "thumbnail": "assets/the-coffin/02-thumb.webp?v=20261216-gallery",
+      "caption": "Mayhew",
       "width": 1920,
       "height": 1080,
-      "source": "https://drive.google.com/file/d/1WMEWmnrtuDr7-RdimLTLKEP8DD1RESE-/view"
+      "source": "https://drive.google.com/file/d/1cGzXnyLWXaVANxJid1bbpTj_I1aQ5ULz/view"
     },
     {
-      "image": "assets/the-coffin/03.webp",
-      "thumbnail": "assets/the-coffin/03-thumb.webp",
-      "caption": "3 - Skelton.jpg",
+      "image": "assets/the-coffin/03.webp?v=20261216-gallery",
+      "thumbnail": "assets/the-coffin/03-thumb.webp?v=20261216-gallery",
+      "caption": "Skelton",
       "width": 1920,
       "height": 1080,
-      "source": "https://drive.google.com/file/d/1hhwBO_BsTcZqAB-BPxKrsRsif9H_CkyG/view"
+      "source": "https://drive.google.com/file/d/1i5oJGwrzM0Ku1h399RmdF7FxiBP49xJZ/view"
     },
     {
-      "image": "assets/the-coffin/04.webp",
-      "thumbnail": "assets/the-coffin/04-thumb.webp",
-      "caption": "4 - Downer Mouring.jpg",
+      "image": "assets/the-coffin/04.webp?v=20261216-gallery",
+      "thumbnail": "assets/the-coffin/04-thumb.webp?v=20261216-gallery",
+      "caption": "Downer Mouring",
       "width": 1920,
       "height": 1080,
-      "source": "https://drive.google.com/file/d/1HErvL-vY17ncCw7Ye5z5Or8oG-pPk0HY/view"
+      "source": "https://drive.google.com/file/d/1YJGQIha1e5oZXUM3fuVpqOjH4yczCUvz/view"
     },
     {
-      "image": "assets/the-coffin/05.webp",
-      "thumbnail": "assets/the-coffin/05-thumb.webp",
-      "caption": "5 - Lord Barkis.jpg",
+      "image": "assets/the-coffin/05.webp?v=20261216-gallery",
+      "thumbnail": "assets/the-coffin/05-thumb.webp?v=20261216-gallery",
+      "caption": "Lord Barkis",
       "width": 1920,
       "height": 1080,
-      "source": "https://drive.google.com/file/d/11XW4Jqc2cAtxOe44vLYcU-7EPN95X95d/view"
+      "source": "https://drive.google.com/file/d/1x2Oy-QLUChYAvlxA9m9ZYL_stPO1QRny/view"
     },
     {
-      "image": "assets/the-coffin/06.webp",
-      "thumbnail": "assets/the-coffin/06-thumb.webp",
-      "caption": "6 - Finis Everglot.jpg",
+      "image": "assets/the-coffin/06.webp?v=20261216-gallery",
+      "thumbnail": "assets/the-coffin/06-thumb.webp?v=20261216-gallery",
+      "caption": "Finis Everglot",
       "width": 1920,
       "height": 1080,
-      "source": "https://drive.google.com/file/d/12M6M-XwC-1tBFoMbU2v0EYgy4z_6K69I/view"
+      "source": "https://drive.google.com/file/d/1SDPJXtBJCwjUurNrP3-1hfZfAWz2HNLB/view"
     },
     {
-      "image": "assets/the-coffin/07.webp",
-      "thumbnail": "assets/the-coffin/07-thumb.webp",
-      "caption": "7 - Victor Van Dort.jpg",
+      "image": "assets/the-coffin/07.webp?v=20261216-gallery",
+      "thumbnail": "assets/the-coffin/07-thumb.webp?v=20261216-gallery",
+      "caption": "Victor Van Dort",
       "width": 1920,
       "height": 1080,
-      "source": "https://drive.google.com/file/d/1DDy_7NxLgkVERxmw65bre1V6OCny-gLs/view"
+      "source": "https://drive.google.com/file/d/1OReS7GxxWsdcDl6qsgjq6nVCAkaO9UzM/view"
     },
     {
-      "image": "assets/the-coffin/08.webp",
-      "thumbnail": "assets/the-coffin/08-thumb.webp",
-      "caption": "8 - Victoria Everglot.jpg",
+      "image": "assets/the-coffin/08.webp?v=20261216-gallery",
+      "thumbnail": "assets/the-coffin/08-thumb.webp?v=20261216-gallery",
+      "caption": "Victoria Everglot",
       "width": 1920,
       "height": 1080,
-      "source": "https://drive.google.com/file/d/1DZ3fjmuPCl44VQsTO4JLHIa3NXPKW8tm/view"
+      "source": "https://drive.google.com/file/d/1ygSHF50fLOQUSar_g8UBZuu6ldJGTJMX/view"
     },
     {
-      "image": "assets/the-coffin/09.webp",
-      "thumbnail": "assets/the-coffin/09-thumb.webp",
-      "caption": "9 - Bonejangles.jpg",
+      "image": "assets/the-coffin/09.webp?v=20261216-gallery",
+      "thumbnail": "assets/the-coffin/09-thumb.webp?v=20261216-gallery",
+      "caption": "Bonejangles",
       "width": 1920,
       "height": 1080,
-      "source": "https://drive.google.com/file/d/1sfZV6rg01t2MNNn4AAIi8LCAPzJ48yqD/view"
+      "source": "https://drive.google.com/file/d/1vmM89jXryelFjDDzeWeFKasylHWj50Lt/view"
     },
     {
-      "image": "assets/the-coffin/10.webp",
-      "thumbnail": "assets/the-coffin/10-thumb.webp",
-      "caption": "10 - Lord Barkis.jpg",
+      "image": "assets/the-coffin/10.webp?v=20261216-gallery",
+      "thumbnail": "assets/the-coffin/10-thumb.webp?v=20261216-gallery",
+      "caption": "Lord Barkis",
       "width": 1920,
       "height": 1080,
-      "source": "https://drive.google.com/file/d/1fKJxeoRsk1zctQJRHev64VAsk1ZRotC5/view"
+      "source": "https://drive.google.com/file/d/1U4yVZQD4WAOVm0fbKaTTXZtI5hB4StUp/view"
     },
     {
       "image": "assets/the-coffin/11.webp",
       "thumbnail": "assets/the-coffin/11-thumb.webp",
-      "caption": "11 - Titolo.jpg",
+      "caption": "Titolo",
       "width": 1920,
       "height": 1080,
       "source": "https://drive.google.com/file/d/1M218gMTXJohLVXow0m-Iz20ja_yw7NO1/view"
