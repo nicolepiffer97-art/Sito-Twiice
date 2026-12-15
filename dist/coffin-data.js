@@ -8,6 +8,7 @@ window.TWIICE_PROJECTS.push({
   "category": "Immagini e movimento",
   "kind": "Cortometraggio",
   "image": "assets/the-coffin/cover.webp?v=20261109-drive",
+  "catalogImage": "assets/the-coffin/catalog-thumbnail.webp",
   "imageClass": "landscape",
   "description": "I’m happy to share “The Coffin”, a short film inspired by the iconic opening sequence of the American version of “The Office”.",
   "tags": [
