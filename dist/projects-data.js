@@ -8,6 +8,7 @@ window.TWIICE_PROJECTS=[
   "context": "Dal portfolio di Nicole Piffer · Progetto in sviluppo",
   "author": "Nicole Piffer",
   "layout": "disney",
+  "finalYoutube": "tLY2lNAabjw",
   "image": "assets/disney-adv/cover.jpg",
   "imageClass": "landscape",
   "detailImage": "assets/disney-adv/cover.jpg",
