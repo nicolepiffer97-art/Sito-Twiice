@@ -10,6 +10,7 @@ window.TWIICE_PROJECTS=[
   "layout": "disney",
   "finalYoutube": "tLY2lNAabjw",
   "image": "assets/disney-adv/cover.jpg",
+  "catalogImage": "assets/disney-adv/catalog-thumbnail.webp",
   "imageClass": "landscape",
   "detailImage": "assets/disney-adv/cover.jpg",
   "detailAlt": "Key visual della Regina e della mela avvelenata",
