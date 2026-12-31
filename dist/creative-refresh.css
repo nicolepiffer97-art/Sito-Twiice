@@ -118,3 +118,8 @@
 @media(prefers-reduced-motion:reduce){.universe-door>img,.door-arrow,.world summary .world-art,.people-card,#highlight-thumbnails .project-thumbnail,#project-highlight .feature-project .feature-art>img,.tc-card-arrow{transition:none!important;transform:none!important}.people-card{transform:none!important}.catalog-page .tc-slide>img{animation:none}}
 
 @media(max-width:600px){.catalog-page .tc-hero-copy::before{inset:0;background:linear-gradient(0deg,var(--tc-cover) 0%,var(--tc-cover-fade) 34%,transparent 75%)}}
+
+/* Hero wordmark is the original HQ SVG inlined into the HTML. No network request or delayed reveal. */
+#sky #reveal h1 .hero-logo{display:block;width:min(94%,820px);height:auto;max-height:95%;color:#0E1C4F;filter:drop-shadow(0 7px 8px #347cb526)}
+.night #sky #reveal h1 .hero-logo{color:#C2FDC7;filter:none}
+@media(max-width:600px){#sky #reveal h1 .hero-logo{width:94%}}

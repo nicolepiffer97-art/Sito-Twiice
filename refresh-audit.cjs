@@ -6,6 +6,12 @@ const server=http.createServer((req,res)=>{let file=path.join(__dirname,'dist',d
   const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});const page=await context.newPage();const errors=[];const missing=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400&&r.url().startsWith(base))missing.push(r.url())});await page.route(/^https:\/\//,r=>r.abort());
   await page.goto(base+'index.html');await page.locator('.universe-door').first().waitFor();
   assert.equal(await page.locator('.universe-door').count(),3);
+  assert.equal(await page.locator('#reveal h1 svg.hero-logo').count(),1);
+  assert.equal(await page.locator('#sky .backdrop img').getAttribute('fetchpriority'),'high');
+  assert.equal(await page.locator('.universe-door img[loading="lazy"]').count(),3);
+  assert.equal(await page.locator('.people-portrait img[loading="lazy"]').count(),2);
+  assert(await page.locator('#sky .backdrop img').evaluate(async img=>{await img.decode();return img.naturalWidth>0}));
+
   assert.equal(await page.locator('.nav-contact .twiice-arrow path').getAttribute('d'),'M5 19 19 5M5 5h14v14');
   assert.equal(await page.locator('.door-arrow .twiice-arrow').count(),3);
   assert.equal(await page.locator('.feature-open .twiice-arrow').count(),1);
