@@ -1,6 +1,6 @@
 (()=>{
  const all=window.TWIICE_PROJECTS||[];
- const projects=['the-coffin','disney-adv','coreve','twiice'].map(id=>all.find(p=>p.id===id)).filter(Boolean);
+ const projects=['the-coffin','disney-adv','carte-da-gioco','twiice'].map(id=>all.find(p=>p.id===id)).filter(Boolean);
  const root=document.querySelector('#project-highlight'),thumbnails=document.querySelector('#highlight-thumbnails');
  if(!root||!thumbnails||!projects.length)return;
  const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

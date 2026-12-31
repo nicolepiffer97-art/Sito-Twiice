@@ -11,17 +11,17 @@ const categories=[
  {id:'tools',title:'AI & tools'}
 ];
 const worlds=[
- {id:'originals',title:'Originals',description:'Storie, cortometraggi e universi da esplorare.'},
- {id:'labs',title:'Labs',description:'Software, strumenti e sperimentazioni creative.'},
- {id:'projects',title:'Projects',description:'Design e produzioni nate da collaborazioni professionali.'}
+ {id:'originals',title:'Originals',description:'Le nostre creazioni indipendenti: cortometraggi, visual storytelling, illustrazioni ed esperienze digitali. Nascono da idee che scegliamo di esplorare in prima persona.'},
+ {id:'labs',title:'Labs',description:'Il nostro laboratorio di ricerca e sviluppo. Uniamo AI, programmazione e curiosità per sperimentare nuove possibilità e creare prototipi, applicazioni e strumenti open source.'},
+ {id:'projects',title:'Projects',description:'Le collaborazioni con brand, persone e altre realtà. Mettiamo design, direzione creativa e tecnologia al servizio di esigenze concrete, dando forma a progetti su misura.'}
 ];
 const projectCategories={
- 'disney-adv':'images','the-coffin':'images','bib':'tools','spille-personalizzate':'brand','carte-da-gioco':'brand','coreve':'images','twiice':'web',
+ 'disney-adv':'images','the-coffin':'images','bib':'tools','spille-personalizzate':'brand','carte-da-gioco':'brand','twiice':'web',
  'repo-ComfyUI-RPNodes':'tools','repo-gallery-dl-windows-gui':'tools',
  'repo-yt-dlp-windows-gui':'tools','repo-realtime-captions-system-audio-gui':'tools',
  'repo-camera-motion-studio':'web','repo-chatbot_ZURU':'tools','repo-chatbot_semplice':'tools'
 };
-const projectWorlds={'disney-adv':'originals','the-coffin':'originals','twiice':'originals','bib':'labs','spille-personalizzate':'projects','carte-da-gioco':'projects','coreve':'projects'};
+const projectWorlds={'disney-adv':'originals','the-coffin':'originals','twiice':'originals','bib':'labs','spille-personalizzate':'projects','carte-da-gioco':'projects'};
 const studio=(window.TWIICE_PROJECTS||[]).map(p=>({...p,name:p.id,author:p.author||(p.id==='twiice'?'TWIICE':'Nicole Piffer'),type:'project',url:`progetto.html?id=${encodeURIComponent(p.id)}`,external:false}));
 const projects=[...studio,...(window.TWIICE_REPOSITORIES||[])].map(p=>({...p,world:projectWorlds[p.id]||'labs',categories:[projectCategories[p.id]||'images']}));
 const main=document.querySelector('#catalog-view');
@@ -42,7 +42,7 @@ function target(p){return p.external?' target="_blank" rel="noopener noreferrer"
 function actionLabel(p){return p.type==='repository'?'Apri repository':'Esplora il progetto'}
 function projectTitle(p){return p.displayTitle||p.title||p.name}
 function card(p){return `<article class="tc-card"><a class="tc-poster tc-art-${esc(p.imageClass)}" href="${esc(p.url)}"${target(p)} aria-label="${esc(actionLabel(p)+' '+projectTitle(p)+(p.external?' su GitHub (nuova scheda)':''))}"><img src="${esc(window.twiiceProjectThumbnail(p))}" loading="eager" decoding="async" alt="" width="640" height="360"><span class="tc-card-arrow" aria-hidden="true">↗</span></a><div class="tc-card-meta"><div class="tc-card-caption"><h3 class="tc-card-name"><a href="${esc(p.url)}"${target(p)}>${esc(projectTitle(p))}</a></h3><p class="tc-card-kind">${esc(p.kind||categories.find(c=>c.id===p.categories[0])?.title)}</p><p class="tc-card-description">${esc(p.description||p.subtitle||'')}</p></div></div></article>`}
-function hero(){const featured=['disney-adv','the-coffin','coreve','twiice'].map(id=>projects.find(p=>p.id===id)).filter(Boolean);if(!featured.length)return '';return `<section class="tc-hero" aria-labelledby="projects-title" aria-roledescription="carosello"><div class="tc-window"><div class="tc-slides" aria-hidden="true">${featured.map((p,i)=>`<div class="tc-slide tc-art-${esc(p.imageClass)}" ${i?'inert aria-hidden="true"':'aria-hidden="false"'}><img src="${esc(window.twiiceProjectThumbnail(p))}" alt="" width="1600" height="650" ${i?'loading="eager" decoding="async"':'fetchpriority="high"'}></div>`).join('')}</div><div class="tc-hero-copy"><h1 id="projects-title">Progetti</h1><p>Storie, strumenti e collaborazioni. Esplora i tre mondi TWIICE.</p></div></div><button type="button" class="tc-hero-arrow prev" data-slide="-1" aria-label="Immagine precedente">${icon('left')}</button><button type="button" class="tc-hero-arrow next" data-slide="1" aria-label="Immagine successiva">${icon('right')}</button></section>`}
+function hero(){const featured=['disney-adv','the-coffin','carte-da-gioco','twiice'].map(id=>projects.find(p=>p.id===id)).filter(Boolean);if(!featured.length)return '';return `<section class="tc-hero" aria-labelledby="projects-title" aria-roledescription="carosello"><div class="tc-window"><div class="tc-slides" aria-hidden="true">${featured.map((p,i)=>`<div class="tc-slide tc-art-${esc(p.imageClass)}" ${i?'inert aria-hidden="true"':'aria-hidden="false"'}><img src="${esc(window.twiiceProjectThumbnail(p))}" alt="" width="1600" height="650" ${i?'loading="eager" decoding="async"':'fetchpriority="high"'}></div>`).join('')}</div><div class="tc-hero-copy"><h1 id="projects-title">Progetti</h1><p>Creazioni indipendenti, ricerca tecnologica e collaborazioni professionali. Esplora ciò che prende forma nei tre mondi TWIICE.</p></div></div><button type="button" class="tc-hero-arrow prev" data-slide="-1" aria-label="Immagine precedente">${icon('left')}</button><button type="button" class="tc-hero-arrow next" data-slide="1" aria-label="Immagine successiva">${icon('right')}</button></section>`}
 function setupHero(){
  const root=main.querySelector('.tc-hero');if(!root)return;
  const slides=[...root.querySelectorAll('.tc-slide')],track=root.querySelector('.tc-slides');

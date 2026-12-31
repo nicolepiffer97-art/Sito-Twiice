@@ -25,43 +25,6 @@ window.TWIICE_PROJECTS=[
     "gallery": []
   },
   {
-    "id": "coreve",
-    "title": "CoReVe",
-    "subtitle": "Le immagini si mettono in movimento.",
-    "category": "Immagini e movimento",
-    "kind": "Produzione video",
-    "context": "Consorzio Recupero Vetro · Dal portfolio di Nicole",
-    "image": "assets/coreve-scene.png",
-    "imageClass": "landscape",
-    "description": "Un progetto video per il Consorzio Recupero Vetro: illustrazioni statiche diventano scene animate attraverso un workflow AI.",
-    "contribution": "Nicole ha lavorato sulla costruzione delle scene e sulla pipeline produttiva: composizione, animazione con strumenti AI e rifinitura finale per mantenere coerenza visiva.",
-    "tags": [
-      "Video",
-      "AI workflow",
-      "Visual storytelling"
-    ],
-    "gallery": [
-      {
-        "image": "assets/coreve-scene.png",
-        "caption": "Composizione e linguaggio visivo di una scena."
-      }
-    ],
-    "video": "https://drive.google.com/file/d/1XFNYiBOZBi31tcWkC56dQ0TPHuH5pPTW/view",
-    "caseStudy": {
-      "objective": "Dare movimento a illustrazioni statiche, preservando il linguaggio visivo del progetto per il Consorzio Recupero Vetro.",
-      "approach": "Costruzione e composizione delle scene, animazione attraverso strumenti AI e rifinitura finale per mantenere coerenza tra le sequenze.",
-      "deliverables": "Progetto video e scene animate a partire dalle illustrazioni.",
-      "strengths": "Un linguaggio illustrato portato nel tempo attraverso composizione, ritmo e movimento.",
-      "constraints": "L’animazione deve rispettare forme, stile e relazioni già presenti nelle immagini di partenza.",
-      "opportunities": "Esplorare nuove possibilità narrative a partire da materiali illustrati esistenti.",
-      "risks": "Artefatti o variazioni involontarie possono allontanare il risultato dall’originale: selezione e rifinitura restano essenziali."
-    },
-    "detailImage": "assets/coreve-scene-2.png",
-    "detailAlt": "Una seconda scena del progetto.",
-    "videoEmbed": "https://drive.google.com/file/d/1XFNYiBOZBi31tcWkC56dQ0TPHuH5pPTW/preview",
-    "catalogImage": "assets/thumbs/coreve.webp"
-  },
-  {
     "id": "twiice",
     "title": "TWIICE",
     "subtitle": "Un universo da scoprire.",

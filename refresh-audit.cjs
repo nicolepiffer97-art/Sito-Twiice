@@ -9,6 +9,7 @@ const server=http.createServer((req,res)=>{let file=path.join(__dirname,'dist',d
   assert.equal(await page.locator('#highlight-thumbnails button').count(),4);
   assert.equal(await page.getByText('Astrocane',{exact:true}).count(),0);
   assert.equal(await page.getByText('Engineering 2K',{exact:true}).count(),0);
+  assert.equal(await page.getByText('CoReVe',{exact:true}).count(),0);
   assert.equal(await page.locator('.people-card').count(),2);
   assert.equal(await page.getByText('Giulia',{exact:true}).count(),0);
   assert(await page.locator('.people-card').first().getByRole('heading',{name:'Nicole'}).isVisible());
@@ -20,19 +21,20 @@ const server=http.createServer((req,res)=>{let file=path.join(__dirname,'dist',d
   assert.equal(await page.locator('.site-star').count(),6);
   await page.locator('#light').click();
   if(process.env.SCREENSHOTS){await page.locator('#persone').screenshot({path:'qa-people-'+width+'.png'});await page.locator('.universe-doors').screenshot({path:'qa-worlds-'+width+'.png'});await page.locator('#sky').screenshot({path:'qa-hero-'+width+'.png'});}
-  await page.goto(base+'progetti.html');await page.locator('.tc-card').first().waitFor();assert.equal(await page.locator('.tc-card').count(),14);assert.deepEqual(await page.locator('.tc-world-group').evaluateAll(els=>els.map(e=>e.dataset.group)),['originals','labs','projects']);assert.equal(await page.locator('.tc-world-group[data-group="originals"] .tc-card').count(),3);
-  assert.equal(await page.locator('.tc-world-group[data-group="labs"] .tc-card').count(),8);assert.equal(await page.locator('.tc-world-group[data-group="projects"] .tc-card').count(),3);
+  await page.goto(base+'progetti.html');await page.locator('.tc-card').first().waitFor();assert.equal(await page.locator('.tc-card').count(),13);assert.deepEqual(await page.locator('.tc-world-group').evaluateAll(els=>els.map(e=>e.dataset.group)),['originals','labs','projects']);assert.equal(await page.locator('.tc-world-group[data-group="originals"] .tc-card').count(),3);
+  assert.equal(await page.locator('.tc-world-group[data-group="labs"] .tc-card').count(),8);assert.equal(await page.locator('.tc-world-group[data-group="projects"] .tc-card').count(),2);
   await page.locator('#project-grid img').evaluateAll(async imgs=>await Promise.all(imgs.map(async img=>{try{await img.decode()}catch{};if(!img.naturalWidth)throw Error('Missing thumbnail: '+img.src)})));
   await checkOverflow();
   if(process.env.SCREENSHOTS){await page.locator('.tc-page').screenshot({path:'qa-catalog-'+width+'.png'});}
   await page.locator('[data-world=labs]').click();assert.equal(await page.locator('.tc-card').count(),8);assert.equal(new URL(page.url()).searchParams.get('world'),'labs');
   await page.locator('#tc-category').selectOption('web');assert.equal(await page.locator('.tc-card').count(),1);await page.locator('#tc-category').selectOption('all');
   await page.locator('#tc-search').fill('comfyui');assert.equal(await page.locator('.tc-card').count(),1);
+  await page.locator('#tc-search').fill('CoReVe');assert.equal(await page.locator('.tc-card').count(),0);
   await page.locator('#tc-search').fill('Astrocane');assert.equal(await page.locator('.tc-card').count(),0);
-  await page.locator('[data-reset]').click();assert.equal(await page.locator('.tc-card').count(),14);
-  await page.goto(base+'progetti.html?world=projects');assert.equal(await page.locator('.tc-card').count(),3);
+  await page.locator('[data-reset]').click();assert.equal(await page.locator('.tc-card').count(),13);
+  await page.goto(base+'progetti.html?world=projects');assert.equal(await page.locator('.tc-card').count(),2);
   await page.goto(base+'progetti.html?category=brand');assert.equal(await page.locator('.tc-card').count(),2);
-  for(const id of ['astrocane','engineering-2k']){await page.goto(base+'progetto.html?id='+id);assert(await page.getByRole('heading',{name:'Progetto non trovato.'}).isVisible());}
+  for(const id of ['astrocane','engineering-2k','coreve']){await page.goto(base+'progetto.html?id='+id);assert(await page.getByRole('heading',{name:'Progetto non trovato.'}).isVisible());}
   assert.deepEqual(errors,[]);assert.deepEqual(missing,[]);console.log('PASS',width,'home, portfolio, filters, images, removed projects, theme');await context.close();
  }
 }finally{await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exitCode=1;});
