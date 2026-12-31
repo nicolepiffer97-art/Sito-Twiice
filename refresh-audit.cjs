@@ -6,6 +6,9 @@ const server=http.createServer((req,res)=>{let file=path.join(__dirname,'dist',d
   const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});const page=await context.newPage();const errors=[];const missing=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400&&r.url().startsWith(base))missing.push(r.url())});await page.route(/^https:\/\//,r=>r.abort());
   await page.goto(base+'index.html');await page.locator('.universe-door').first().waitFor();
   assert.equal(await page.locator('.universe-door').count(),3);
+  assert.equal(await page.locator('.nav-contact .twiice-arrow path').getAttribute('d'),'M5 19 19 5M5 5h14v14');
+  assert.equal(await page.locator('.door-arrow .twiice-arrow').count(),3);
+  assert.equal(await page.locator('.feature-open .twiice-arrow').count(),1);
   assert.equal(await page.locator('#highlight-thumbnails button').count(),4);
   assert.equal(await page.getByText('Astrocane',{exact:true}).count(),0);
   assert.equal(await page.getByText('Engineering 2K',{exact:true}).count(),0);
@@ -21,7 +24,7 @@ const server=http.createServer((req,res)=>{let file=path.join(__dirname,'dist',d
   assert.equal(await page.locator('.site-star').count(),6);
   await page.locator('#light').click();
   if(process.env.SCREENSHOTS){await page.locator('#persone').screenshot({path:'qa-people-'+width+'.png'});await page.locator('.universe-doors').screenshot({path:'qa-worlds-'+width+'.png'});await page.locator('#sky').screenshot({path:'qa-hero-'+width+'.png'});}
-  await page.goto(base+'progetti.html');await page.locator('.tc-card').first().waitFor();assert.equal(await page.locator('.tc-card').count(),13);assert.deepEqual(await page.locator('.tc-world-group').evaluateAll(els=>els.map(e=>e.dataset.group)),['originals','labs','projects']);assert.equal(await page.locator('.tc-world-group[data-group="originals"] .tc-card').count(),3);
+  await page.goto(base+'progetti.html');await page.locator('.tc-card').first().waitFor();assert.equal(await page.locator('.tc-card-arrow .twiice-arrow').count(),13);assert.equal(await page.locator('.tc-card').count(),13);assert.deepEqual(await page.locator('.tc-world-group').evaluateAll(els=>els.map(e=>e.dataset.group)),['originals','labs','projects']);assert.equal(await page.locator('.tc-world-group[data-group="originals"] .tc-card').count(),3);
   assert.equal(await page.locator('.tc-world-group[data-group="labs"] .tc-card').count(),8);assert.equal(await page.locator('.tc-world-group[data-group="projects"] .tc-card').count(),2);
   await page.locator('#project-grid img').evaluateAll(async imgs=>await Promise.all(imgs.map(async img=>{try{await img.decode()}catch{};if(!img.naturalWidth)throw Error('Missing thumbnail: '+img.src)})));
   await checkOverflow();

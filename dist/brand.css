@@ -317,3 +317,7 @@ h2 { font-weight:200; }
 #sky #hint { font-weight:300; font-size:clamp(24px,2.6vw,36px); }
 .projects h2 em, .night .projects h2 em { color:#fff; }
 @media(max-width:600px){#sky #reveal{width:96vw;height:32%;top:43%}#sky .logo-payoff{font-size:10px;letter-spacing:3.5px;top:calc(100% - 12px)}#sky .invitation{top:70%}#sky #hint{font-size:25px}}
+
+/* TWIICE site arrow: the original site-arrow SVG, never a Unicode or emoji glyph. */
+svg.twiice-arrow,.catalog-page svg.twiice-arrow{display:inline-block;width:1em;height:1em;flex:none;vertical-align:-.12em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.catalog-page .refresh-portfolio-nav a{gap:5px}

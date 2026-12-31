@@ -21,7 +21,7 @@ const powers={
  magnet:{name:'Gravità amplificata',description:'Attrazione della materia +10% iniziale',icon:'✦'},
  shield:{name:'Scudo stellare',description:'Protegge da una collisione pericolosa',duration:18,icon:'◇'},
  pulse:{name:'Resistenza cosmica',description:'Riduce il richiamo gravitazionale degli ostacoli',icon:'◎'},
- glide:{name:'Deriva stellare',description:'Velocità di manovra +5% iniziale',icon:'↗'},
+ glide:{name:'Deriva stellare',description:'Velocità di manovra +5% iniziale',icon:'<svg class="site-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14"/></svg>'},
  harvest:{name:'Raccolta cosmica',description:'Materia raccolta +8% iniziale',icon:'✧'},
  insight:{name:'Orizzonte cosmico',description:'Frecce sul bordo superiore per i pericoli in arrivo',icon:'◉'},
  precision:{name:'Equilibrio orbitale',description:'Risposta dei comandi +5% iniziale',icon:'⊹'}

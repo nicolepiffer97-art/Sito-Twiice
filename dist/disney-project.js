@@ -15,7 +15,7 @@ if (p.finalYoutube) {
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
-    <a class="film-video-link" href="https://youtu.be/${videoId}" target="_blank" rel="noopener noreferrer">Guarda su YouTube ↗</a>
+    <a class="film-video-link" href="https://youtu.be/${videoId}" target="_blank" rel="noopener noreferrer">Guarda su YouTube <svg class="twiice-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
   `;
 } else {
   finalSection.hidden = true;
