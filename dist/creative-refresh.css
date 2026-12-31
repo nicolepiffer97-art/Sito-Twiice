@@ -50,8 +50,8 @@
 .people-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .people-card-head img{display:block;width:65px;height:auto}
 .people-symbol{font-size:26px;line-height:1;color:#e3a900}
-.people-portrait{position:relative;aspect-ratio:1.22;isolation:isolate;overflow:hidden;border-radius:8px;background:#90caf0}
-.people-portrait>img{position:absolute;width:247%;height:auto;max-width:none;display:block;left:-17.7%;top:-27%;object-fit:unset}
+.people-portrait{position:relative;aspect-ratio:1.55;isolation:isolate;overflow:hidden;border-radius:8px;background:#90caf0}
+.people-portrait>img{position:absolute;width:247%;height:auto;max-width:none;display:block;left:-17.7%;top:-34%;object-fit:unset}
 .people-raffaele .people-portrait>img{left:-128.1%}
 .people-card-copy h3{margin:14px 0 5px;color:#18234a;font-size:clamp(23px,3.1vw,43px);line-height:1;letter-spacing:-.04em}
 .people-role{display:block;color:#18234a;font-size:clamp(10px,1vw,14px);font-weight:700;letter-spacing:.025em;line-height:1.4}
@@ -76,7 +76,7 @@
 .catalog-page .tc-category-field{display:flex;align-items:center;gap:12px;font-size:12px;min-width:0}
 .catalog-page .tc-category-field select{border:1px solid var(--line);color:var(--text);background:var(--paper);padding:8px 12px;border-radius:7px;min-height:44px;max-width:100%;font:inherit}
 .catalog-page .tc-world-group{margin:0 var(--tc-gutter) 58px}
-.catalog-page .tc-group-head{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding:28px 0 24px;gap:20px}
+.catalog-page .tc-group-head{position:static;inset:auto;z-index:auto;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding:28px 0 24px;gap:20px}
 .catalog-page .tc-group-head h2{margin:0 0 8px;font:700 clamp(36px,4.7vw,65px)/1 var(--font-display);letter-spacing:-.04em}
 .catalog-page .tc-group-head p{margin:0;color:var(--muted);font-size:14px;max-width:45ch}
 .catalog-page .tc-group-count{font-size:12px;color:var(--muted);white-space:nowrap}
@@ -85,6 +85,8 @@
 .catalog-page .tc-card-description{margin-top:7px!important;font-size:13px!important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .catalog-page .tc-card-arrow{position:absolute;right:10px;top:10px;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;background:#10205ad9;color:white;font-size:20px;border:1px solid #fff7;transition:transform .25s,background .25s,color .25s}
 .catalog-page .tc-poster:hover .tc-card-arrow,.catalog-page .tc-poster:focus-visible .tc-card-arrow{transform:translate(2px,-2px);background:var(--brand-accent);color:#18234a}
+.catalog-page .tc-hero-copy{isolation:isolate}
+.catalog-page .tc-hero-copy::before{content:"";position:absolute;inset:0 -16% 0 0;background:linear-gradient(90deg,var(--tc-cover) 4%,var(--tc-cover-fade) 55%,transparent 100%);z-index:-1;pointer-events:none}
 .catalog-page .tc-hero-arrow{opacity:1}
 @media(max-width:950px){.people-layout{grid-template-columns:1fr}.people-deck-refresh{max-width:680px;margin-inline:auto;width:100%}.people-card-copy h3{font-size:clamp(28px,5vw,44px)}}
 @media(max-width:700px){.universe-doors{grid-template-columns:1fr;gap:12px}.universe-door{aspect-ratio:1.8;min-height:190px;padding:22px}.door-copy>strong{font-size:38px}.door-copy>span{font-size:15px}.door-arrow{top:12px;right:12px}.intro h2{font-size:clamp(38px,9vw,67px)}#project-highlight .feature-project{height:auto}.catalog-page .tc-toolbar{display:grid;gap:14px}.catalog-page .tc-category-field{justify-content:space-between}.catalog-page .tc-category-field select{flex:1}.catalog-page .tc-world-tabs{gap:6px}.catalog-page .tc-world-tab{min-height:48px;font-size:clamp(14px,3.8vw,22px);padding:8px 3px}}
@@ -113,3 +115,5 @@
 }
 @media(max-width:360px){#sky>header.home-header .edition{width:59px}#sky>header.home-header .home-header-nav{gap:10px}#sky>header.home-header .nav-contact span{display:none}.people-deck-refresh{grid-template-columns:1fr;gap:18px}.people-card{max-width:265px;width:100%;margin:auto;transform:none}.people-raffaele{transform:none}}
 @media(prefers-reduced-motion:reduce){.universe-door>img,.door-arrow,.world summary .world-art,.people-card,#highlight-thumbnails .project-thumbnail,#project-highlight .feature-project .feature-art>img,.tc-card-arrow{transition:none!important;transform:none!important}.people-card{transform:none!important}.catalog-page .tc-slide>img{animation:none}}
+
+@media(max-width:600px){.catalog-page .tc-hero-copy::before{inset:0;background:linear-gradient(0deg,var(--tc-cover) 0%,var(--tc-cover-fade) 34%,transparent 75%)}}
