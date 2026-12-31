@@ -2,7 +2,7 @@
 
 ## Catalogo integrato
 
-La sezione **Progetti** riunisce i lavori di Nicole e le repository di Raffaele con una fascia superiore a scorrimento e una griglia con quattro categorie e ricerca nella pagina, usando identità visiva e modalità giorno/notte TWIICE. [Dettagli tecnici](CATALOG.md).
+La sezione **Progetti** riunisce i lavori di Nicole e le repository di Raffaele con una fascia superiore a scorrimento, tre mondi (Originals, Labs, Projects), filtro per competenza e ricerca nella pagina, usando identità visiva e modalità giorno/notte TWIICE. [Dettagli tecnici](CATALOG.md).
 
 [Apri direttamente il catalogo Progetti](https://nicolepiffer97-art.github.io/Sito-Twiice/progetti.html). L’integrazione, sviluppata su `work/twiice-updates`, è pubblicata da `main` dopo l’approvazione.
 
@@ -62,7 +62,7 @@ Il gioco è incluso direttamente in `dist/little-star/` per essere pubblico su G
 
 ## Verifica della caccia alle stelle
 
-Le otto stelle hanno ID stabili (qui numerati da 1): home 1, 3, 4, 5, 7, 8 e catalogo Progetti 2, 6. La stella 7 è quella accanto a «possibilità»: in modalità notte è un pulsante raccoglibile inserito nel titolo, senza duplicati. Le altre stelle delle sezioni di contenuto occupano una fascia dedicata di 80 px a tutte le larghezze; la stella del cielo cerca spazio sullo sfondo. Le stelle trasferite dalle schede conservano gli stessi ID e i progressi già registrati. L'area cliccabile misura almeno 44×44 px; il contatore e la grafica SVG non intercettano i clic destinati alle stelle.
+Le otto stelle hanno ID stabili (qui numerati da 1): home 1, 3, 4, 5, 7, 8 e catalogo Progetti 2, 6. La stella 7 è quella accanto a «tecnologia»: in modalità notte è un pulsante raccoglibile inserito nel titolo, senza duplicati. Le altre stelle delle sezioni di contenuto occupano una fascia dedicata di 80 px a tutte le larghezze; la stella del cielo cerca spazio sullo sfondo. Le stelle trasferite dalle schede conservano gli stessi ID e i progressi già registrati. L'area cliccabile misura almeno 44×44 px; il contatore e la grafica SVG non intercettano i clic destinati alle stelle.
 
 Il sito è statico: non richiede build. Per i test di regressione: `npm install`, `npx playwright install chromium`, `npm test`. Per usare Edge già installato, impostare `PLAYWRIGHT_CHANNEL=msedge`. `star-audit.cjs` serve `dist/` localmente e verifica le otto stelle a 1440, 1024, 768, 600, 390 e 320 px: visibilità, bordi dello schermo, hitbox, sovrapposizioni, clic reali, raccolta animata e con movimento ridotto, contatore 8/8, persistenza, apertura singola e percorso Wonder → Little Star. I servizi esterni (font e video) sono esclusi dal test.
 

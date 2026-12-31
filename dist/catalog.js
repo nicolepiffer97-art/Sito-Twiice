@@ -7,24 +7,31 @@ const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;
 const categories=[
  {id:'brand',title:'Identità e comunicazione'},
  {id:'images',title:'Immagini e movimento'},
- {id:'web',title:'Esperienza e interazione'},
- {id:'tools',title:'AI tools'}
+ {id:'web',title:'Esperienze e interazione'},
+ {id:'tools',title:'AI & tools'}
+];
+const worlds=[
+ {id:'originals',title:'Originals',description:'Storie, cortometraggi e universi da esplorare.'},
+ {id:'labs',title:'Labs',description:'Software, strumenti e sperimentazioni creative.'},
+ {id:'projects',title:'Projects',description:'Design e produzioni nate da collaborazioni professionali.'}
 ];
 const projectCategories={
- 'the-coffin':'images','bib':'images','astrocane':'images','engineering-2k':'brand','spille-personalizzate':'brand','carte-da-gioco':'brand','coreve':'images','twiice':'web',
- 'repo-ComfyUI-RPNodes':'tools','repo-gallery-dl-windows-gui':'images',
- 'repo-yt-dlp-windows-gui':'images','repo-realtime-captions-system-audio-gui':'tools',
+ 'disney-adv':'images','the-coffin':'images','bib':'tools','spille-personalizzate':'brand','carte-da-gioco':'brand','coreve':'images','twiice':'web',
+ 'repo-ComfyUI-RPNodes':'tools','repo-gallery-dl-windows-gui':'tools',
+ 'repo-yt-dlp-windows-gui':'tools','repo-realtime-captions-system-audio-gui':'tools',
  'repo-camera-motion-studio':'web','repo-chatbot_ZURU':'tools','repo-chatbot_semplice':'tools'
 };
+const projectWorlds={'disney-adv':'originals','the-coffin':'originals','twiice':'originals','bib':'labs','spille-personalizzate':'projects','carte-da-gioco':'projects','coreve':'projects'};
 const studio=(window.TWIICE_PROJECTS||[]).map(p=>({...p,name:p.id,author:p.author||(p.id==='twiice'?'TWIICE':'Nicole Piffer'),type:'project',url:`progetto.html?id=${encodeURIComponent(p.id)}`,external:false}));
-const projects=[...studio,...(window.TWIICE_REPOSITORIES||[])].map(p=>({...p,categories:[projectCategories[p.id]||'images']}));
+const projects=[...studio,...(window.TWIICE_REPOSITORIES||[])].map(p=>({...p,world:projectWorlds[p.id]||'labs',categories:[projectCategories[p.id]||'images']}));
 const main=document.querySelector('#catalog-view');
 const header=document.querySelector('.portfolio-header');
 const light=document.querySelector('#portfolio-light');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let night=false;
-const requestedCategory=new URLSearchParams(location.search).get('category');
-let activeCategory=categories.some(c=>c.id===requestedCategory)?requestedCategory:'all',query='';
+const params=new URLSearchParams(location.search);
+const requestedCategory=params.get('category'),requestedWorld=params.get('world');
+let activeCategory=categories.some(c=>c.id===requestedCategory)?requestedCategory:'all',activeWorld=worlds.some(w=>w.id===requestedWorld)?requestedWorld:'all',query='';
 try{night=JSON.parse(sessionStorage.getItem('twiice-night'))===true}catch{}
 function setTheme(value){night=value;document.body.classList.toggle('night',night);light.setAttribute('aria-pressed',String(night));document.querySelector('#portfolio-light-label').textContent=night?'Accendi la luce':'Spegni la luce';document.querySelectorAll('[data-brand-logo]').forEach(img=>img.src=night?'twiice-logo-hq-dark.svg':'twiice-logo-hq-day.svg');document.querySelector('meta[name="theme-color"]').content=night?'#10205A':'#F7F8FC';try{sessionStorage.setItem('twiice-night',JSON.stringify(night))}catch{}}
 setTheme(night);light.addEventListener('click',()=>setTheme(!night));
@@ -33,9 +40,9 @@ addEventListener('scroll',syncHeader,{passive:true});addEventListener('pageshow'
 
 function target(p){return p.external?' target="_blank" rel="noopener noreferrer"':''}
 function actionLabel(p){return p.type==='repository'?'Apri repository':'Esplora il progetto'}
-function projectTitle(p){return p.type==='repository'?p.name:p.title}
-function card(p){return `<article class="tc-card"><a class="tc-poster tc-art-${esc(p.imageClass)}" href="${esc(p.url)}"${target(p)} aria-label="${esc(actionLabel(p)+' '+projectTitle(p)+(p.external?' su GitHub (nuova scheda)':''))}"><img src="${esc(window.twiiceProjectThumbnail(p))}" loading="lazy" decoding="async" alt="" width="640" height="360"></a><div class="tc-card-meta"><div class="tc-card-caption"><h2 class="tc-card-name"><a href="${esc(p.url)}"${target(p)}>${esc(projectTitle(p))}</a></h2>${activeCategory==='all'?`<p>${esc(categories.find(c=>c.id===p.categories[0]).title)}</p>`:''}</div></div></article>`}
-function hero(){const featured=['astrocane','repo-camera-motion-studio','engineering-2k','repo-ComfyUI-RPNodes','coreve'].map(id=>projects.find(p=>p.id===id)).filter(Boolean);if(!featured.length)return '';return `<section class="tc-hero" aria-labelledby="projects-title" aria-roledescription="carosello"><div class="tc-window"><div class="tc-slides" aria-hidden="true">${featured.map((p,i)=>`<div class="tc-slide tc-art-${esc(p.imageClass)}" ${i?'inert aria-hidden="true"':'aria-hidden="false"'}><img src="${esc(p.image)}" alt="" width="1600" height="650" ${i?'loading="lazy"':'fetchpriority="high"'}></div>`).join('')}</div><div class="tc-hero-copy"><h1 id="projects-title">Progetti</h1><p>Identità, immagini, esperienze e strumenti da esplorare.</p></div></div><button type="button" class="tc-hero-arrow prev" data-slide="-1" aria-label="Immagine precedente">${icon('left')}</button><button type="button" class="tc-hero-arrow next" data-slide="1" aria-label="Immagine successiva">${icon('right')}</button></section>`}
+function projectTitle(p){return p.displayTitle||p.title||p.name}
+function card(p){return `<article class="tc-card"><a class="tc-poster tc-art-${esc(p.imageClass)}" href="${esc(p.url)}"${target(p)} aria-label="${esc(actionLabel(p)+' '+projectTitle(p)+(p.external?' su GitHub (nuova scheda)':''))}"><img src="${esc(window.twiiceProjectThumbnail(p))}" loading="eager" decoding="async" alt="" width="640" height="360"><span class="tc-card-arrow" aria-hidden="true">↗</span></a><div class="tc-card-meta"><div class="tc-card-caption"><h3 class="tc-card-name"><a href="${esc(p.url)}"${target(p)}>${esc(projectTitle(p))}</a></h3><p class="tc-card-kind">${esc(p.kind||categories.find(c=>c.id===p.categories[0])?.title)}</p><p class="tc-card-description">${esc(p.description||p.subtitle||'')}</p></div></div></article>`}
+function hero(){const featured=['disney-adv','the-coffin','coreve','twiice'].map(id=>projects.find(p=>p.id===id)).filter(Boolean);if(!featured.length)return '';return `<section class="tc-hero" aria-labelledby="projects-title" aria-roledescription="carosello"><div class="tc-window"><div class="tc-slides" aria-hidden="true">${featured.map((p,i)=>`<div class="tc-slide tc-art-${esc(p.imageClass)}" ${i?'inert aria-hidden="true"':'aria-hidden="false"'}><img src="${esc(window.twiiceProjectThumbnail(p))}" alt="" width="1600" height="650" ${i?'loading="eager" decoding="async"':'fetchpriority="high"'}></div>`).join('')}</div><div class="tc-hero-copy"><h1 id="projects-title">Progetti</h1><p>Storie, strumenti e collaborazioni. Esplora i tre mondi TWIICE.</p></div></div><button type="button" class="tc-hero-arrow prev" data-slide="-1" aria-label="Immagine precedente">${icon('left')}</button><button type="button" class="tc-hero-arrow next" data-slide="1" aria-label="Immagine successiva">${icon('right')}</button></section>`}
 function setupHero(){
  const root=main.querySelector('.tc-hero');if(!root)return;
  const slides=[...root.querySelectorAll('.tc-slide')],track=root.querySelector('.tc-slides');
@@ -51,25 +58,31 @@ function setupHero(){
  document.addEventListener('visibilitychange',refresh);reduced.addEventListener('change',refresh);addEventListener('pagehide',()=>clearInterval(timer));addEventListener('pageshow',refresh);refresh();
 }
 
-function filters(){return `<div class="tc-filters" role="group" aria-label="Filtra i progetti per categoria"><button type="button" class="tc-chip active" data-filter="all" aria-pressed="true" aria-controls="project-grid">Tutti i progetti</button>${categories.map(c=>`<button type="button" class="tc-chip" data-filter="${c.id}" aria-pressed="false" aria-controls="project-grid">${esc(c.title)}</button>`).join('')}</div>`}
+function filters(){return `<div class="tc-world-tabs" role="group" aria-label="Esplora per mondo"><button type="button" class="tc-world-tab" data-world="all" aria-pressed="false" aria-controls="project-grid">Tutti</button>${worlds.map(w=>`<button type="button" class="tc-world-tab" data-world="${w.id}" aria-pressed="false" aria-controls="project-grid">${esc(w.title)}</button>`).join('')}</div>`}
+function writeFilters(){const url=new URL(location.href);if(activeCategory==='all')url.searchParams.delete('category');else url.searchParams.set('category',activeCategory);if(activeWorld==='all')url.searchParams.delete('world');else url.searchParams.set('world',activeWorld);history.replaceState(null,'',url.pathname+url.search+url.hash)}
 function update(){
  const words=query.trim().toLocaleLowerCase('it').split(/\s+/).filter(Boolean);
  const items=projects.filter(p=>{
-  const text=[p.name,p.title,p.subtitle,p.description,p.author,p.kind,...(p.tags||[]),...p.categories.map(id=>categories.find(c=>c.id===id)?.title)].join(' ').toLocaleLowerCase('it');
-  return (activeCategory==='all'||p.categories.includes(activeCategory))&&words.every(word=>text.includes(word));
+  const text=[p.name,p.title,p.displayTitle,p.subtitle,p.description,p.author,p.kind,...(p.tags||[]),worlds.find(w=>w.id===p.world)?.title,...p.categories.map(id=>categories.find(c=>c.id===id)?.title)].join(' ').toLocaleLowerCase('it');
+  return (activeWorld==='all'||p.world===activeWorld)&&(activeCategory==='all'||p.categories.includes(activeCategory))&&words.every(word=>text.includes(word));
  });
- main.querySelectorAll('[data-filter]').forEach(b=>{const active=b.dataset.filter===activeCategory;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
+ main.querySelectorAll('[data-world]').forEach(b=>{const active=b.dataset.world===activeWorld;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
+ main.querySelector('#tc-category').value=activeCategory;
  main.querySelector('.tc-result-count').textContent=`${items.length} ${items.length===1?'progetto':'progetti'}${words.length?(items.length===1?' trovato':' trovati'):''}`;
- main.querySelector('.tc-grid').innerHTML=items.length?items.map(card).join(''):`<div class="tc-empty"><h2>Nessun progetto trovato</h2><p>Prova un’altra parola o scegli una categoria diversa.</p><button type="button" class="tc-btn" data-reset>Mostra tutti i progetti</button></div>`;
+ main.querySelector('#project-grid').innerHTML=items.length?worlds.map(w=>{
+   const group=items.filter(p=>p.world===w.id);if(!group.length)return '';
+   return `<section class="tc-world-group" data-group="${w.id}" aria-labelledby="group-${w.id}"><header class="tc-group-head"><div><h2 id="group-${w.id}">${esc(w.title)}</h2><p>${esc(w.description)}</p></div><span class="tc-group-count">${group.length} ${group.length===1?'progetto':'progetti'}</span></header><div class="tc-grid">${group.map(card).join('')}</div></section>`;
+ }).join(''):`<div class="tc-empty"><h2>Nessun progetto trovato</h2><p>Prova un’altra parola o cambia filtro.</p><button type="button" class="tc-btn" data-reset>Mostra tutti i progetti</button></div>`;
  main.querySelector('.tc-search-clear').hidden=!query;
 }
-main.innerHTML=`<div class="tc-page">${hero()}<div class="tc-page-head">${filters()}<div class="tc-search-field">${icon('search')}<label class="sr-only" for="tc-search">Cerca tra i progetti</label><input id="tc-search" type="search" autocomplete="off" placeholder="Cerca un progetto…" aria-controls="project-grid"><button type="button" class="tc-search-clear" aria-label="Cancella ricerca" hidden>${icon('close')}</button></div></div><p class="tc-result-count" role="status" aria-live="polite"></p><div class="tc-grid" id="project-grid" aria-label="Progetti"></div></div>`;
+main.innerHTML=`<div class="tc-page">${hero()}<div class="tc-page-head">${filters()}<div class="tc-toolbar"><div class="tc-search-field">${icon('search')}<label class="sr-only" for="tc-search">Cerca tra i progetti</label><input id="tc-search" type="search" autocomplete="off" placeholder="Cerca un progetto…" aria-controls="project-grid"><button type="button" class="tc-search-clear" aria-label="Cancella ricerca" hidden>${icon('close')}</button></div><div class="tc-category-field"><label for="tc-category">Competenza</label><select id="tc-category" aria-controls="project-grid"><option value="all">Tutte le competenze</option>${categories.map(c=>`<option value="${c.id}">${esc(c.title)}</option>`).join('')}</select></div></div></div><p class="tc-result-count" role="status" aria-live="polite"></p><div id="project-grid" aria-label="Progetti"></div></div>`;
 const input=main.querySelector('#tc-search');
 input.addEventListener('input',()=>{query=input.value;update()});
+main.querySelector('#tc-category').addEventListener('change',e=>{activeCategory=e.target.value;writeFilters();update()});
 main.addEventListener('click',e=>{
- const filter=e.target.closest('[data-filter]');if(filter){activeCategory=filter.dataset.filter;update()}
+ const filter=e.target.closest('[data-world]');if(filter){activeWorld=filter.dataset.world;writeFilters();update()}
  if(e.target.closest('.tc-search-clear')){query=input.value='';update();input.focus({preventScroll:true})}
- if(e.target.closest('[data-reset]')){activeCategory='all';query=input.value='';update();main.querySelector('[data-filter=all]').focus({preventScroll:true})}
+ if(e.target.closest('[data-reset]')){activeWorld=activeCategory='all';query=input.value='';writeFilters();update();main.querySelector('[data-world=all]').focus({preventScroll:true})}
 });
 // Old catalog hashes now resolve to this same grid; there are no separate views.
 function clearLegacyHash(){if(location.hash&&location.hash!=='#catalog-view')history.replaceState(null,'',location.pathname+location.search)}

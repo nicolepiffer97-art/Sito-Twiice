@@ -6,8 +6,8 @@ La pagina `dist/progetti.html` apre con una fascia di immagini a scorrimento. Il
 
 ## Categorie
 
-- **Identità e comunicazione:** Engineering 2K.
-- **Immagini e movimento:** Astrocane, CoReVe, The Coffin, BIB - Batch Image Board, gallery-dl-windows-gui, yt-dlp-windows-gui.
+- **Identità e comunicazione:** Spille personalizzate, Carte da gioco.
+- **Immagini e movimento:** CoReVe, The Coffin, BIB - Batch Image Board, gallery-dl-windows-gui, yt-dlp-windows-gui.
 - **Esperienza e interazione:** TWIICE, camera-motion-studio.
 - **AI tools:** ComfyUI-RPNodes, realtime-captions-system-audio-gui, chatbot_ZURU, chatbot_semplice.
 

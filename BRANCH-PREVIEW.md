@@ -1,9 +1,7 @@
-# Hero-only parallax preview
+# Creative Universe refresh
 
-Branch: `preview-parallax`.
+Branch: creative-universe-refresh, starting from main.
 
-Live preview: https://raw.githack.com/nicolepiffer97-art/Sito-Twiice/preview-parallax/dist/index.html
+Preview: https://raw.githack.com/nicolepiffer97-art/Sito-Twiice/creative-universe-refresh/dist/index.html
 
-Parallax is restricted to the opening sky image and large logo. Lower sections and project images use the original layout and have no parallax or entrance effects. Reduced-motion disables the hero effect; mobile reduces the travel distance.
-
-Main and its GitHub Pages deployment are unchanged.
+This branch keeps the original eight-star hunt and game, and groups the portfolio into Originals, Labs and Projects with independent skill filtering and search. Astrocane and Engineering 2K are removed from the shared project catalog. Their unused source artwork remains in the repository. Main and its GitHub Pages deployment are unchanged.

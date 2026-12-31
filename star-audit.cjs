@@ -3,7 +3,7 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
 const server=http.createServer((req,res)=>{let file=path.join(__dirname,'dist',decodeURIComponent(req.url.split('?')[0]));if(fs.existsSync(file)&&fs.statSync(file).isDirectory())file=path.join(file,'index.html');try{res.setHeader('Content-Type',({'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml'})[path.extname(file)]||'application/octet-stream');res.end(fs.readFileSync(file));}catch{res.writeHead(404).end();}});
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHANNEL?{channel:process.env.PLAYWRIGHT_CHANNEL}:{})});try{for(const width of (process.env.STAR_WIDTHS||'1440,1024,768,600,390,320').split(',').map(Number)){const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'no-preference'});const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.route(/https:\/\//,r=>r.abort());await page.addInitScript(()=>{try{sessionStorage.setItem('twiice-night','true')}catch{}});const base=`http://127.0.0.1:${server.address().port}/`;const ids=new Set();
 await page.goto(base+'wonder/');assert.equal(new URL(page.url()).pathname,'/wonder/');
-for(const id of ['astrocane','engineering-2k','coreve','twiice','the-coffin','bib','spille-personalizzate','carte-da-gioco']){
+for(const id of ['coreve','twiice','the-coffin','bib','spille-personalizzate','carte-da-gioco']){
  await page.goto(base+'progetto.html?id='+id);
  assert.equal(await page.locator('.site-star,#counter').count(),0);
 }

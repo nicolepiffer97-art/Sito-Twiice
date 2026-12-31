@@ -1,4 +1,4 @@
-// Public repository snapshot from the Raffaele catalog; Nicole’s project data remains in projects-data.js.
+// Public repository snapshot. Display names do not change GitHub repository names.
 window.TWIICE_REPOSITORIES = [
   {
     "name": "ComfyUI-RPNodes",
@@ -24,7 +24,9 @@ window.TWIICE_REPOSITORIES = [
       "Python",
       "ai",
       "images"
-    ]
+    ],
+    "displayTitle": "ComfyUI RP Nodes",
+    "catalogImage": "assets/thumbs/cosmos.webp"
   },
   {
     "name": "gallery-dl-windows-gui",
@@ -50,7 +52,9 @@ window.TWIICE_REPOSITORIES = [
       "Python",
       "images",
       "desktop"
-    ]
+    ],
+    "displayTitle": "Gallery DL",
+    "catalogImage": "assets/thumbs/forest.webp"
   },
   {
     "name": "yt-dlp-windows-gui",
@@ -76,7 +80,9 @@ window.TWIICE_REPOSITORIES = [
       "Python",
       "video",
       "desktop"
-    ]
+    ],
+    "displayTitle": "YT-DLP GUI",
+    "catalogImage": "assets/thumbs/neon.webp"
   },
   {
     "name": "realtime-captions-system-audio-gui",
@@ -103,7 +109,9 @@ window.TWIICE_REPOSITORIES = [
       "ai",
       "desktop",
       "video"
-    ]
+    ],
+    "displayTitle": "Real-time Captions",
+    "catalogImage": "assets/thumbs/aurora.webp"
   },
   {
     "name": "camera-motion-studio",
@@ -129,7 +137,9 @@ window.TWIICE_REPOSITORIES = [
       "HTML",
       "web",
       "video"
-    ]
+    ],
+    "displayTitle": "Camera Motion Studio",
+    "catalogImage": "assets/thumbs/earth.webp"
   },
   {
     "name": "chatbot_ZURU",
@@ -153,7 +163,9 @@ window.TWIICE_REPOSITORIES = [
     "tags": [
       "Python",
       "ai"
-    ]
+    ],
+    "displayTitle": "ZURU Chatbot",
+    "catalogImage": "assets/thumbs/ocean.webp"
   },
   {
     "name": "chatbot_semplice",
@@ -177,6 +189,8 @@ window.TWIICE_REPOSITORIES = [
     "tags": [
       "Python",
       "ai"
-    ]
+    ],
+    "displayTitle": "Chatbot semplice",
+    "catalogImage": "assets/thumbs/camera.webp"
   }
 ];
