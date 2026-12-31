@@ -8,6 +8,8 @@ const server=http.createServer((req,res)=>{let file=path.join(__dirname,'dist',d
   assert.equal(await page.locator('.universe-door').count(),3);
   assert.equal(await page.locator('#reveal h1 svg.hero-logo').count(),1);
   assert.equal(await page.locator('#sky .backdrop img').getAttribute('fetchpriority'),'high');
+  assert.equal(await page.locator('#sky .backdrop img').getAttribute('src'),'assets/sky-clear-3840.webp');
+  assert.equal(await page.locator('#sky .backdrop img').getAttribute('srcset'),null);
   assert.equal(await page.locator('.universe-door img[loading="lazy"]').count(),3);
   assert.equal(await page.locator('.people-portrait img[loading="lazy"]').count(),2);
   assert(await page.locator('#sky .backdrop img').evaluate(async img=>{await img.decode();return img.naturalWidth>0}));
