@@ -3,7 +3,7 @@ const placements=[];
 if(document.querySelector('#sky'))placements.push(
  {id:0,host:'#sky',x:'16%',y:'26%',angle:-12},
  {id:6,host:'#universo',anchor:'.text-star',x:'92%',y:'70%',angle:18},
- {id:2,host:'#mondi',x:'23%',y:'50%',angle:-9,relocated:true},
+ {id:2,host:'#progetti',before:'.featured-heading',x:'23%',y:'50%',angle:-9,relocated:true},
  {id:7,host:'#progetti',x:'96%',y:'15%',angle:-18},
  {id:3,host:'#persone',x:'78%',y:'50%',angle:15,relocated:true},
  {id:4,host:'#contatto',x:'32%',y:'50%',angle:-14,relocated:true});

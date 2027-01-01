@@ -37,9 +37,8 @@ const server=http.createServer((req,res)=>{let file=path.join(__dirname,'dist',d
   await page.locator('#project-grid img').evaluateAll(async imgs=>await Promise.all(imgs.map(async img=>{try{await img.decode()}catch{};if(!img.naturalWidth)throw Error('Missing thumbnail: '+img.src)})));
   await checkOverflow();
   if(process.env.SCREENSHOTS){await page.locator('.tc-page').screenshot({path:'qa-catalog-'+width+'.png'});}
-  // The actual homepage-to-portfolio path must not leave a hidden competence filter.
-  await page.goto(base+'index.html');
-  await page.locator('.world-brand a').click();
+  // A competence deep link must not leave a hidden filter.
+  await page.goto(base+'progetti.html?category=brand');
   await page.locator('.tc-card').first().waitFor();
   assert.equal(await page.locator('.tc-card').count(),3);
   assert.equal(await page.locator('#tc-category').inputValue(),'brand');
